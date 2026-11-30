@@ -75,6 +75,7 @@ corner_radius_bottom_left = 9
 corner_detail = 9
 
 [node name="TitleScreen" type="Node2D" unique_id=941669469]
+scale = Vector2(1.1072073, 1.1072073)
 script = ExtResource("1_8mrob")
 
 [node name="Background" type="TextureRect" parent="." unique_id=51480225]

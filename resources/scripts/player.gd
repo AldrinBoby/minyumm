@@ -13,9 +13,6 @@ func _ready() -> void:
 	$"..".respawn = global_position
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("l"):
-		health += 100
-		print(health)
 
 		
 # Add the gravity.
