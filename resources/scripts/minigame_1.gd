@@ -93,4 +93,7 @@ func _on_saw_3_body_entered(body: Node2D) -> void:
 
 
 func _on_trophy_body_entered(body: Node2D) -> void:
-	$trophy/AudioStreamPlayer2D.playing = 1
+	if body == player:
+		$trophy/AudioStreamPlayer2D.playing = 1
+		timer.hide()
+		timer.time = 10000.0

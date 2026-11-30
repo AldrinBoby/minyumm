@@ -34,6 +34,9 @@
 [ext_resource type="Texture2D" uid="uid://cbq18gvvtkdsq" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/End/End (Idle).png" id="32_i7ucd"]
 [ext_resource type="Texture2D" uid="uid://bdhkptyoe4oam" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/End/End (Pressed) (64x64).png" id="33_kd8oj"]
 [ext_resource type="AudioStream" uid="uid://crydwh8ag8uyk" path="res://resources/assets/sounds/Angelic2.wav" id="34_r12eh"]
+[ext_resource type="Texture2D" uid="uid://cv6ch1g62ihqv" path="res://resources/assets/pixel_adventure pack/Menu/Levels/50.png" id="35_kd8oj"]
+[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="36_r12eh"]
+[ext_resource type="Texture2D" uid="uid://2yf6xmhdvckk" path="res://resources/assets/pixel_adventure pack/Menu/Levels/50hover.png" id="37_woqg5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bcibv"]
 
@@ -2088,6 +2091,39 @@ stream = ExtResource("34_r12eh")
 
 [node name="test" type="Node2D" parent="." unique_id=343770162]
 position = Vector2(1085, 508)
+
+[node name="lvl2" type="Control" parent="." unique_id=392683494]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="lvl2" type="TextureButton" parent="lvl2" unique_id=2077080034]
+layout_mode = 0
+offset_left = 2225.0002
+offset_top = 379.0
+offset_right = 2252.0002
+offset_bottom = 404.0
+scale = Vector2(5.4682026, 5.4682026)
+texture_normal = ExtResource("35_kd8oj")
+texture_pressed = ExtResource("35_kd8oj")
+texture_hover = ExtResource("37_woqg5")
+stretch_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="lvl2" unique_id=126263821]
+layout_mode = 0
+offset_left = 2189.0
+offset_top = 514.0
+offset_right = 2437.0
+offset_bottom = 556.0
+theme_override_colors/default_color = Color(0.89411765, 0.2901961, 0.2901961, 1)
+theme_override_colors/font_outline_color = Color(0.12941177, 0.12156863, 0.1882353, 1)
+theme_override_constants/outline_size = 17
+theme_override_fonts/normal_font = ExtResource("36_r12eh")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[shake rate=20.0 level=10 connected=1]BOSS LEVEL[/shake]"
+scroll_active = false
 
 [connection signal="body_entered" from="chain_trap/ball" to="." method="_on_ball_body_entered"]
 [connection signal="body_entered" from="saw/saw" to="." method="_on_saw_body_entered"]
