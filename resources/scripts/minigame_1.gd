@@ -5,7 +5,7 @@ extends Node2D
 @onready var checkpoint_2: Area2D = $checkpoint2
 
 
-var time = 50
+var time = 80
 var respawn : Vector2
 
 
@@ -81,3 +81,16 @@ func _on_area_2d_3_body_exited(body: Node2D) -> void:
 func _on_saw_body_entered(body: Node2D) -> void:
 	if body == player:
 		player.damage(3)
+
+
+func _on_saw_2_body_entered(body: Node2D) -> void:
+	if body == player:
+		player.damage(3)
+
+func _on_saw_3_body_entered(body: Node2D) -> void:
+	if body == player:
+		player.damage(3)
+
+
+func _on_trophy_body_entered(body: Node2D) -> void:
+	$trophy/AudioStreamPlayer2D.playing = 1
