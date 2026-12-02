@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://w41olqeanpjg" path="res://resources/assets/enemies/00 All_Rocket.png" id="1_6uwqh"]
 [ext_resource type="Script" uid="uid://bpr30jbnv30u1" path="res://resources/scripts/missle.gd" id="1_qbd25"]
 [ext_resource type="Texture2D" uid="uid://ck60myei0hmi2" path="res://resources/assets/enemies/spritsheet.png" id="3_o7u4f"]
+[ext_resource type="AudioStream" uid="uid://y6bt3coynt5r" path="res://resources/assets/sounds/Rocket1 (2).wav" id="4_o7u4f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8exco"]
 atlas = ExtResource("1_6uwqh")
@@ -129,3 +130,8 @@ animation = &"boom"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="damage" unique_id=71372350]
 shape = SubResource("CircleShape2D_uvdhw")
 debug_color = Color(0.90588236, 0.49019608, 0.5411765, 0.08627451)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=978780114]
+stream = ExtResource("4_o7u4f")
+
+[connection signal="body_entered" from="damage" to="." method="_on_damage_body_entered"]

@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://fpofvqf287wb"]
 
 [ext_resource type="Script" uid="uid://ce58jmxvwr2cw" path="res://resources/scripts/level_selector.gd" id="1_wasf7"]
-[ext_resource type="Texture2D" path="res://resources/assets/art by myself/Untitled5_20261127224645.png" id="2_85lyt"]
 [ext_resource type="Texture2D" uid="uid://cwlw5kkbg1sfh" path="res://resources/assets/art by myself/3.png" id="3_j1gkq"]
 [ext_resource type="Script" uid="uid://b2w0sybd5udq1" path="res://resources/scripts/foreground.gd" id="3_tulsx"]
 [ext_resource type="Texture2D" uid="uid://b78qdwogaqo2" path="res://resources/assets/art by myself/2.png" id="4_40mqu"]
 [ext_resource type="Texture2D" uid="uid://rs80cjmworn" path="res://resources/assets/art by myself/1.png" id="5_1xa1s"]
-[ext_resource type="Script" uid="uid://5rkrc6oyspw0" path="res://resources/scenes/foreground_2.gd" id="5_85lyt"]
-[ext_resource type="Script" uid="uid://bjil1gsug80mg" path="res://resources/scenes/top.gd" id="7_j1gkq"]
+[ext_resource type="Script" uid="uid://5rkrc6oyspw0" path="res://resources/scripts/foreground_2.gd" id="5_85lyt"]
+[ext_resource type="Script" uid="uid://bjil1gsug80mg" path="res://resources/scripts/top.gd" id="7_j1gkq"]
 [ext_resource type="Texture2D" uid="uid://d1ewjecqxdci5" path="res://resources/assets/pixel_adventure pack/Menu/Levels/01.png" id="8_40mqu"]
 [ext_resource type="Texture2D" uid="uid://cv6ch1g62ihqv" path="res://resources/assets/pixel_adventure pack/Menu/Levels/50.png" id="9_oaucy"]
 [ext_resource type="Texture2D" uid="uid://2yf6xmhdvckk" path="res://resources/assets/pixel_adventure pack/Menu/Levels/50hover.png" id="10_wasf7"]
@@ -27,9 +26,10 @@ offset_top = -802.6703
 offset_right = -966.1999
 offset_bottom = -762.6703
 scale = Vector2(49.608196, 40.824314)
-color = Color(0.05490196, 0.16862746, 0, 1)
+color = Color(1, 1, 0.6862745, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="Node2D" unique_id=449220927]
+visible = false
 offset_left = -1006.1999
 offset_top = -802.6703
 offset_right = -966.1999
@@ -38,6 +38,7 @@ scale = Vector2(49.608196, 40.824314)
 color = Color(0.10980392, 0.33333334, 0, 1)
 
 [node name="ColorRect3" type="ColorRect" parent="Node2D" unique_id=1022741655]
+visible = false
 offset_left = -1006.1999
 offset_top = -802.6703
 offset_right = -966.1999
@@ -46,13 +47,15 @@ scale = Vector2(49.608196, 40.824314)
 color = Color(0.10980392, 0.33333334, 0, 1)
 
 [node name="background" type="Sprite2D" parent="Node2D" unique_id=2049844043]
-texture = ExtResource("2_85lyt")
+visible = false
 
 [node name="foreground" type="Sprite2D" parent="Node2D" unique_id=1535749001]
+visible = false
 texture = ExtResource("3_j1gkq")
 script = ExtResource("3_tulsx")
 
 [node name="foreground2" type="Sprite2D" parent="Node2D" unique_id=1867733598]
+visible = false
 texture = ExtResource("4_40mqu")
 script = ExtResource("5_85lyt")
 

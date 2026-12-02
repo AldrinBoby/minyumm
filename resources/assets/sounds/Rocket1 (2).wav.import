@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://y6bt3coynt5r"
+path="res://.godot/imported/Rocket1 (2).wav-2f1d28158be668d9259ca5811d8bc1be.sample"
+
+[deps]
+
+source_file="res://resources/assets/sounds/Rocket1 (2).wav"
+dest_files=["res://.godot/imported/Rocket1 (2).wav-2f1d28158be668d9259ca5811d8bc1be.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

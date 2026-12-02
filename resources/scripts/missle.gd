@@ -3,6 +3,8 @@ extends CharacterBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collisionshape: CollisionShape2D = $CollisionShape2D
 @onready var boom: AnimatedSprite2D = $AnimatedSprite2D
+@onready var player: CharacterBody2D = $"../../Player"
+@onready var booms: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 @export var fall_speed := 500.0
 
@@ -23,6 +25,7 @@ func _process(delta: float) -> void:
 func explode() -> void:
 		velocity = Vector2.ZERO
 		boom.show()
+		booms.playing = 1
 		exploding = true
 		sprite.hide()
 		collisionshape.set_deferred("disabled",true)
@@ -31,3 +34,8 @@ func explode() -> void:
 		queue_free()
 		
 		
+
+
+func _on_damage_body_entered(body: Node2D) -> void:
+	if body == player:
+		get_tree().reload_current_scene()

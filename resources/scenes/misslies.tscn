@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cctc6cwhfmc0y"]
+
+[ext_resource type="PackedScene" uid="uid://mnxid1dt1l6x" path="res://resources/scenes/missle.tscn" id="1_hh2h1"]
+
+[node name="misslies" type="Node2D" unique_id=41936563]
+position = Vector2(-3217, -60)
+scale = Vector2(2.092305, 2.092305)
+
+[node name="misslies" parent="." unique_id=742822091 instance=ExtResource("1_hh2h1")]
+position = Vector2(-229.89001, 122.83105)
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="missle2" parent="." unique_id=1198149821 instance=ExtResource("1_hh2h1")]
+position = Vector2(-153.41931, 82.20599)
+scale = Vector2(1.0000002, 1.0000002)
+
+[node name="missle3" parent="." unique_id=600148251 instance=ExtResource("1_hh2h1")]
+position = Vector2(-72.64722, 41.58094)
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="missle4" parent="." unique_id=203310143 instance=ExtResource("1_hh2h1")]
+position = Vector2(-7.169244, -9.080902)
+scale = Vector2(1.0000002, 1.0000002)
+
+[node name="missle5" parent="." unique_id=1308717800 instance=ExtResource("1_hh2h1")]
+position = Vector2(69.7795, -83.639824)
+scale = Vector2(1.0000002, 1.0000002)
+
+[node name="missle6" parent="." unique_id=1574147109 instance=ExtResource("1_hh2h1")]
+position = Vector2(138.60313, -136.69136)
+scale = Vector2(1.0000002, 1.0000002)
+
+[node name="missle7" parent="." unique_id=56352393 instance=ExtResource("1_hh2h1")]
+position = Vector2(208.38264, -213.63998)
+scale = Vector2(1.0000002, 1.0000002)
+
+[node name="missle8" parent="." unique_id=603379503 instance=ExtResource("1_hh2h1")]
+position = Vector2(276.2504, -283.89743)
+scale = Vector2(1.0000002, 1.0000002)
+
+[node name="missle9" parent="." unique_id=393555867 instance=ExtResource("1_hh2h1")]
+position = Vector2(355.5887, -356.06665)
+scale = Vector2(1.0000002, 1.0000002)
+
+[node name="missle10" parent="." unique_id=1727284598 instance=ExtResource("1_hh2h1")]
+position = Vector2(427.2799, -418.67703)
+scale = Vector2(1.0000002, 1.0000002)
