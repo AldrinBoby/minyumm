@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ywbwyxmxkeq4"]
+
+[ext_resource type="Texture2D" uid="uid://bqm4hpdoagch" path="res://resources/assets/pixel_adventure pack/Traps/Spikes/Idle.png" id="1_ihggq"]
+[ext_resource type="Script" uid="uid://dw2hksp7jkwbm" path="res://resources/scripts/spike.gd" id="1_u8kjn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdhw"]
+size = Vector2(15, 5)
+
+[node name="spike" type="Node2D" unique_id=590331649]
+scale = Vector2(4, 4)
+script = ExtResource("1_u8kjn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1089440035]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1645655030]
+texture = ExtResource("1_ihggq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=441564050]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_uvdhw")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
