@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://tb0c6py1bydw"]
+
+[ext_resource type="Texture2D" uid="uid://b028ud8iwjkrp" path="res://resources/assets/pixel_adventure pack/Traps/Platforms/Brown Off.png" id="1_8x1a3"]
+[ext_resource type="Script" uid="uid://brwdii3k16own" path="res://resources/scripts/fake_platform.gd" id="1_xmvxv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdhw"]
+size = Vector2(32, 5)
+
+[sub_resource type="Animation" id="Animation_xmvxv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StaticBody2D2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StaticBody2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_dvo16"]
+resource_name = "on"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StaticBody2D2:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -2.549926]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StaticBody2D:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 2.549926]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1afwi"]
+_data = {
+&"RESET": SubResource("Animation_xmvxv"),
+&"on": SubResource("Animation_dvo16")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gj32w"]
+size = Vector2(64, 29)
+
+[node name="fake_platform" type="Node2D" unique_id=1265373288]
+script = ExtResource("1_xmvxv")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1605045258]
+position = Vector2(31, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1202954633]
+position = Vector2(-15, 0.5)
+shape = SubResource("RectangleShape2D_uvdhw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=350575612]
+position = Vector2(-15, 0)
+texture = ExtResource("1_8x1a3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2065545243]
+position = Vector2(-31, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1764424781]
+position = Vector2(15, 0.5)
+shape = SubResource("RectangleShape2D_uvdhw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1828509100]
+position = Vector2(15, 0)
+texture = ExtResource("1_8x1a3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=821545208]
+libraries/ = SubResource("AnimationLibrary_1afwi")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1246843801]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=915631992]
+position = Vector2(0, -11.5)
+shape = SubResource("RectangleShape2D_gj32w")

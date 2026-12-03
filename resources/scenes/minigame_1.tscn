@@ -2088,7 +2088,7 @@ sprite_frames = SubResource("SpriteFrames_wvopj")
 animation = &"fall"
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=740066032]
-zoom = Vector2(0.5, 0.5)
+zoom = Vector2(1.2, 1.2)
 limit_top = 73
 limit_bottom = 851
 position_smoothing_enabled = true

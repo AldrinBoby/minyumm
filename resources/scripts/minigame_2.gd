@@ -36,3 +36,23 @@ func _on_boundary_body_entered(body: Node2D) -> void:
 
 func _on_lvl_2_pressed() -> void:
 	get_tree().change_scene_to_file("res://resources/scenes/minigame_2.tscn")
+
+
+func _on_saw_1_body_entered(body: Node2D) -> void:
+	if body == player:
+		player.damage(3)
+
+
+func _on_on_body_entered(body: Node2D) -> void:
+	if body == player:
+		$fake_platform/AnimationPlayer.play("on")
+
+
+func _on_on_body_exited(body: Node2D) -> void:
+	if body == player:
+		$fake_platform/AnimationPlayer.play_backwards("on")
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body==player:
+		get_tree().change_scene_to_file("res://resources/scenes/boss1_area.tscn")

@@ -8,7 +8,6 @@ extends CharacterBody2D
 const SPEED = 500.0
 const JUMP_VELOCITY = -425.0
 var uloc = 0
-
 func _ready() -> void:
 	$"..".respawn = global_position
 
