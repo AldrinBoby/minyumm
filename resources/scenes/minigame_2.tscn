@@ -1404,7 +1404,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj32w"]
-size = Vector2(64, 29)
+size = Vector2(76.33333, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_da1iy"]
 size = Vector2(3889, 1207)
@@ -1656,7 +1656,7 @@ libraries/ = SubResource("AnimationLibrary_1afwi")
 [node name="on" type="Area2D" parent="fake_platform" unique_id=1246843801]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="fake_platform/on" unique_id=915631992]
-position = Vector2(0, -11.5)
+position = Vector2(-6.166668, -11.5)
 shape = SubResource("RectangleShape2D_gj32w")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2059448425]

@@ -6,7 +6,7 @@ extends CharacterBody2D
 @onready var player: CharacterBody2D = $"../../Player"
 @onready var booms: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
-@export var fall_speed := 500.0
+@export var fall_speed := 600.0
 
 
 var exploding:bool = false
@@ -38,4 +38,5 @@ func explode() -> void:
 
 func _on_damage_body_entered(body: Node2D) -> void:
 	if body == player:
+		$"../../Player/sounds/hurt".playing = 1
 		get_tree().reload_current_scene()

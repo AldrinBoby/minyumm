@@ -5,7 +5,7 @@ extends CharacterBody2D
 
 @onready var animated: AnimatedSprite2D = $AnimatedSprite2D
 @export var health = 3
-const SPEED = 500.0
+const SPEED = 550.0
 const JUMP_VELOCITY = -425.0
 var uloc = 0
 func _ready() -> void:
@@ -43,10 +43,10 @@ func _physics_process(delta: float) -> void:
 # Get the input direction and handle the movement/deceleration.
 	var direction := Input.get_axis("a", "d")
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = move_toward(velocity.x,direction * SPEED,SPEED*4*delta)
 		
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, SPEED*delta*4)
 		
 #setting the animations
 	if velocity.y < 0:

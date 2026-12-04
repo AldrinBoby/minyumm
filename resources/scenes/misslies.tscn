@@ -35,13 +35,13 @@ position = Vector2(208.38264, -213.63998)
 scale = Vector2(1.0000002, 1.0000002)
 
 [node name="missle8" parent="." unique_id=603379503 instance=ExtResource("1_hh2h1")]
-position = Vector2(276.2504, -283.89743)
+position = Vector2(269.5592, -315.4416)
 scale = Vector2(1.0000002, 1.0000002)
 
 [node name="missle9" parent="." unique_id=393555867 instance=ExtResource("1_hh2h1")]
-position = Vector2(355.5887, -356.06665)
+position = Vector2(342.6843, -420.5888)
 scale = Vector2(1.0000002, 1.0000002)
 
 [node name="missle10" parent="." unique_id=1727284598 instance=ExtResource("1_hh2h1")]
-position = Vector2(427.2799, -418.67703)
+position = Vector2(418.199, -494.6698)
 scale = Vector2(1.0000002, 1.0000002)
