@@ -269,7 +269,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vff86")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 12.0
 }, {
@@ -361,9 +361,8 @@ script = ExtResource("1_hhcv7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1326185963]
 sprite_frames = SubResource("SpriteFrames_uvdhw")
-animation = &"idle"
+animation = &"attack"
 autoplay = "idle"
-frame_progress = 0.24302833
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1566286256]
 visibility_layer = 2
@@ -374,3 +373,6 @@ shape = SubResource("CapsuleShape2D_gj32w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ranged_attack" unique_id=100491006]
 shape = SubResource("RectangleShape2D_uvdhw")
+
+[connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]

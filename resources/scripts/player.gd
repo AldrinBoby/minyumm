@@ -49,7 +49,13 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED*delta*4)
 		
 #setting the animations
-	if velocity.y < 0:
+	if Input.is_action_just_pressed("k"):
+			animated.play("attack")
+			velocity.x = 0
+			
+	if animated.animation == "attack" and animated.is_playing():
+		pass
+	elif velocity.y < 0:
 
 		animated.play("jump")
 		if direction > 0:

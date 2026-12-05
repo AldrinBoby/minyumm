@@ -3,6 +3,7 @@ extends Node2D
 @onready var player: CharacterBody2D = $Player
 @onready var checkpoint: Area2D = $checkpoint
 @onready var checkpoint_2: Area2D = $checkpoint2
+@onready var playeranimation: AnimatedSprite2D = $Player/AnimatedSprite2D
 
 var i = 0
 var time = 80
@@ -15,6 +16,7 @@ var respawn : Vector2
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	player.respawn()
+
 
 func _on_checkpoint_body_entered(body: Node2D) -> void:
 	if body == player:

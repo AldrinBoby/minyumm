@@ -2,18 +2,22 @@
 
 [ext_resource type="Script" uid="uid://cxh4et2ny8xrf" path="res://resources/scripts/boss1_area.gd" id="1_ypn5m"]
 [ext_resource type="Texture2D" uid="uid://rmnbnrddc533" path="res://resources/assets/pixel_adventure pack/Terrain/( D&K ) Caves Tile V.2.png" id="4_to6m8"]
+[ext_resource type="Texture2D" uid="uid://bqgaenisjn3w2" path="res://resources/assets/character/-combo_1.png" id="7_6r7tr"]
+[ext_resource type="Texture2D" uid="uid://qmxb54j5735g" path="res://resources/assets/character/combo_1_end.png" id="8_1n04k"]
 [ext_resource type="Texture2D" uid="uid://dd05664tuxf8n" path="res://resources/assets/swamp-game-tileset/1 Tiles/Tileset.png" id="9_ve5r4"]
 [ext_resource type="Texture2D" uid="uid://c1ejeb6lrl601" path="res://resources/assets/pixel_adventure pack/Terrain/Terrain (16x16).png" id="10_ymm6g"]
 [ext_resource type="Script" uid="uid://bjhv35n4navrg" path="res://resources/scripts/player.gd" id="11_flrws"]
 [ext_resource type="Texture2D" uid="uid://c60ps3au1gml8" path="res://resources/assets/character/-fall.png" id="12_apavt"]
 [ext_resource type="Texture2D" uid="uid://b5jcwt22bwix4" path="res://resources/assets/character/idle.png" id="13_337ge"]
 [ext_resource type="Texture2D" uid="uid://bnvmpk16giptg" path="res://resources/assets/character/-jump.png" id="14_dlbpg"]
+[ext_resource type="Texture2D" uid="uid://djemfhcp0tm3u" path="res://resources/assets/pixel_adventure pack/Other/Dust Particle.png" id="15_0tjqw"]
 [ext_resource type="Texture2D" uid="uid://dibbqyho6j3x7" path="res://resources/assets/character/run.png" id="15_7kirh"]
 [ext_resource type="AudioStream" uid="uid://dungj546q6qd1" path="res://resources/assets/sounds/Hit31.wav" id="16_kt6sg"]
 [ext_resource type="AudioStream" uid="uid://pmv8y1044ied" path="res://resources/assets/sounds/jump_short.wav" id="17_nwrc2"]
 [ext_resource type="PackedScene" uid="uid://cetio67wxla03" path="res://resources/scenes/skeleton_minion.tscn" id="17_to6m8"]
 [ext_resource type="AudioStream" uid="uid://dtxrq85do77p6" path="res://resources/assets/sounds/foley_footstep_vinyl_4.wav" id="18_casko"]
 [ext_resource type="PackedScene" uid="uid://dqf8a3q65xwum" path="res://resources/scenes/timer.tscn" id="19_moeed"]
+[ext_resource type="PackedScene" uid="uid://ctphycgp6t1v" path="res://resources/scenes/skull.tscn" id="19_yeqv4"]
 [ext_resource type="Script" uid="uid://dx7qga3l5exrp" path="res://resources/scripts/checkpoint.gd" id="20_42c7t"]
 [ext_resource type="Texture2D" uid="uid://bs0qtlf6wib3w" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/Checkpoint/Checkpoint (Flag Out) (64x64).png" id="21_wlbqu"]
 [ext_resource type="Texture2D" uid="uid://b34th5yftx6ej" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/Checkpoint/Checkpoint (Flag Idle)(64x64).png" id="22_gp7rf"]
@@ -965,6 +969,34 @@ sources/2 = SubResource("TileSetAtlasSource_0tjqw")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8upip"]
 size = Vector2(9, 18)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kok6r"]
+atlas = ExtResource("7_6r7tr")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prmnp"]
+atlas = ExtResource("7_6r7tr")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qytr"]
+atlas = ExtResource("7_6r7tr")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypn5m"]
+atlas = ExtResource("8_1n04k")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbucl"]
+atlas = ExtResource("8_1n04k")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fh0ii"]
+atlas = ExtResource("8_1n04k")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ko8jt"]
+atlas = ExtResource("8_1n04k")
+region = Rect2(384, 0, 128, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_nf5sc"]
 atlas = ExtResource("12_apavt")
 region = Rect2(0, 0, 128, 128)
@@ -1087,6 +1119,32 @@ region = Rect2(1152, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wvopj"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kok6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prmnp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qytr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypn5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qbucl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh0ii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ko8jt")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 13.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nf5sc")
@@ -1469,6 +1527,9 @@ radius = 4.9222426
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gxvsk"]
 size = Vector2(5719, 87)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdhw"]
+size = Vector2(1555.5, 57.5)
+
 [node name="boss1_area" type="Node2D" unique_id=1983877471]
 script = ExtResource("1_ypn5m")
 metadata/_edit_horizontal_guides_ = [73.0, 851.0]
@@ -1504,7 +1565,8 @@ texture_filter = 1
 position = Vector2(-1.5000001, 6.9999995)
 scale = Vector2(0.4842192, 0.57186717)
 sprite_frames = SubResource("SpriteFrames_wvopj")
-animation = &"run"
+animation = &"attack"
+frame_progress = 0.49964398
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=740066032]
 zoom = Vector2(1.3, 1.3)
@@ -1527,6 +1589,19 @@ stream = ExtResource("18_casko")
 [node name="Timer" parent="Player" unique_id=1755403364 instance=ExtResource("19_moeed")]
 position = Vector2(-10.273127, -13.335726)
 scale = Vector2(0.30508795, 0.29757017)
+
+[node name="PointLight2D" type="PointLight2D" parent="Player" unique_id=485151844]
+visible = false
+position = Vector2(-0.811036, 7.7050834)
+scale = Vector2(2.9193678, 2.9193678)
+color = Color(18.892157, 1.3128003, 10.722396, 1)
+energy = 1.4
+blend_mode = 2
+shadow_enabled = true
+shadow_color = Color(0.8221045, 0, 0, 1)
+shadow_filter = 2
+texture = ExtResource("15_0tjqw")
+texture_scale = 2.4
 
 [node name="checkpoint" type="Area2D" parent="." unique_id=1182526926]
 position = Vector2(-2122, 600)
@@ -1567,6 +1642,21 @@ shape = SubResource("CircleShape2D_uvdhw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="boundary" unique_id=819337668]
 position = Vector2(-2942, -773)
 shape = SubResource("RectangleShape2D_gxvsk")
+
+[node name="skull" parent="." unique_id=1759920793 instance=ExtResource("19_yeqv4")]
+position = Vector2(-3569.0002, 5511)
+scale = Vector2(3, 3)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2069916514]
+position = Vector2(-41, -122)
+collision_layer = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1857246623]
+position = Vector2(-3570.0002, 5158)
+rotation = -3.1415925
+scale = Vector2(0.96, 1)
+shape = SubResource("RectangleShape2D_uvdhw")
+one_way_collision = true
 
 [connection signal="body_entered" from="checkpoint" to="." method="_on_checkpoint_body_entered"]
 [connection signal="body_entered" from="checkpoint2" to="." method="_on_checkpoint_2_body_entered"]

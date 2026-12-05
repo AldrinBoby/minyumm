@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://ctphycgp6t1v"]
+
+[ext_resource type="Script" uid="uid://bw2eek43bq8ax" path="res://resources/scripts/skull.gd" id="1_1oqq3"]
+[ext_resource type="Texture2D" uid="uid://bj7jsvirfdo3e" path="res://resources/assets/enemies/Skull/Idle 1 (52x54).png" id="1_hakjk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1oqq3"]
+atlas = ExtResource("1_hakjk")
+region = Rect2(0, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfen6"]
+atlas = ExtResource("1_hakjk")
+region = Rect2(52, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rd8u"]
+atlas = ExtResource("1_hakjk")
+region = Rect2(104, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sg3sn"]
+atlas = ExtResource("1_hakjk")
+region = Rect2(156, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q3l5"]
+atlas = ExtResource("1_hakjk")
+region = Rect2(208, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojwou"]
+atlas = ExtResource("1_hakjk")
+region = Rect2(260, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ruphk"]
+atlas = ExtResource("1_hakjk")
+region = Rect2(312, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmmgf"]
+atlas = ExtResource("1_hakjk")
+region = Rect2(364, 0, 52, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uvdhw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1oqq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfen6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rd8u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sg3sn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q3l5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojwou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ruphk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmmgf")
+}],
+"loop": 1,
+"name": &"bounce",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_da1iy"]
+radius = 12.0415945
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvdhw"]
+radius = 21.0
+
+[node name="skull" type="CharacterBody2D" unique_id=1759920793]
+collision_layer = 8
+script = ExtResource("1_1oqq3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=921896367]
+sprite_frames = SubResource("SpriteFrames_uvdhw")
+animation = &"bounce"
+autoplay = "bounce"
+frame_progress = 0.013563589
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=342194941]
+shape = SubResource("CircleShape2D_da1iy")
+
+[node name="dmg" type="Area2D" parent="." unique_id=680636578]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dmg" unique_id=1585877319]
+shape = SubResource("CircleShape2D_uvdhw")
+debug_color = Color(0.95686275, 0, 0, 0.38039216)
