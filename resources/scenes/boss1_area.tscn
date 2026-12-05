@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://dmekk4adfxf8e"]
 
+[ext_resource type="Script" uid="uid://diuh5fff05a6a" path="res://resources/scripts/player_bosslvl1.gd" id="1_6r7tr"]
 [ext_resource type="Script" uid="uid://cxh4et2ny8xrf" path="res://resources/scripts/boss1_area.gd" id="1_ypn5m"]
 [ext_resource type="Texture2D" uid="uid://rmnbnrddc533" path="res://resources/assets/pixel_adventure pack/Terrain/( D&K ) Caves Tile V.2.png" id="4_to6m8"]
 [ext_resource type="Texture2D" uid="uid://bqgaenisjn3w2" path="res://resources/assets/character/-combo_1.png" id="7_6r7tr"]
 [ext_resource type="Texture2D" uid="uid://qmxb54j5735g" path="res://resources/assets/character/combo_1_end.png" id="8_1n04k"]
 [ext_resource type="Texture2D" uid="uid://dd05664tuxf8n" path="res://resources/assets/swamp-game-tileset/1 Tiles/Tileset.png" id="9_ve5r4"]
 [ext_resource type="Texture2D" uid="uid://c1ejeb6lrl601" path="res://resources/assets/pixel_adventure pack/Terrain/Terrain (16x16).png" id="10_ymm6g"]
-[ext_resource type="Script" uid="uid://bjhv35n4navrg" path="res://resources/scripts/player.gd" id="11_flrws"]
 [ext_resource type="Texture2D" uid="uid://c60ps3au1gml8" path="res://resources/assets/character/-fall.png" id="12_apavt"]
 [ext_resource type="Texture2D" uid="uid://b5jcwt22bwix4" path="res://resources/assets/character/idle.png" id="13_337ge"]
 [ext_resource type="Texture2D" uid="uid://bnvmpk16giptg" path="res://resources/assets/character/-jump.png" id="14_dlbpg"]
@@ -1530,6 +1530,42 @@ size = Vector2(5719, 87)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdhw"]
 size = Vector2(1555.5, 57.5)
 
+[sub_resource type="Animation" id="Animation_l8jsp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8ma54"]
+resource_name = "fadeout"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bg1ql"]
+_data = {
+&"RESET": SubResource("Animation_l8jsp"),
+&"fadeout": SubResource("Animation_8ma54")
+}
+
 [node name="boss1_area" type="Node2D" unique_id=1983877471]
 script = ExtResource("1_ypn5m")
 metadata/_edit_horizontal_guides_ = [73.0, 851.0]
@@ -1554,7 +1590,7 @@ position = Vector2(-3241.0002, 5633.0005)
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2072494263]
 position = Vector2(-3678, 627)
 scale = Vector2(3.698971, 3.3743947)
-script = ExtResource("11_flrws")
+script = ExtResource("1_6r7tr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=884381415]
 position = Vector2(-1.5, 7)
@@ -1566,7 +1602,6 @@ position = Vector2(-1.5000001, 6.9999995)
 scale = Vector2(0.4842192, 0.57186717)
 sprite_frames = SubResource("SpriteFrames_wvopj")
 animation = &"attack"
-frame_progress = 0.49964398
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=740066032]
 zoom = Vector2(1.3, 1.3)
@@ -1657,6 +1692,29 @@ rotation = -3.1415925
 scale = Vector2(0.96, 1)
 shape = SubResource("RectangleShape2D_uvdhw")
 one_way_collision = true
+
+[node name="fadeout" type="Control" parent="." unique_id=262026787]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4385.0
+offset_top = 4988.0
+offset_right = -4385.0
+offset_bottom = 4988.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="fadeout" unique_id=822694435]
+layout_mode = 0
+offset_left = -378.0
+offset_top = -295.0
+offset_right = 2010.0
+offset_bottom = 1123.0
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="fadeout" unique_id=2025544606]
+libraries/ = SubResource("AnimationLibrary_bg1ql")
 
 [connection signal="body_entered" from="checkpoint" to="." method="_on_checkpoint_body_entered"]
 [connection signal="body_entered" from="checkpoint2" to="." method="_on_checkpoint_2_body_entered"]

@@ -49,4 +49,4 @@ func _physics_process(delta: float) -> void:
 
 func _on_dmg_body_entered(body: Node2D) -> void:
 	if body==$"../Player":
-		$"../Player".damage(0.5)
+		$"../Player".damage(1)
