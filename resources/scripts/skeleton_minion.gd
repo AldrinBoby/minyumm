@@ -1,11 +1,13 @@
 extends CharacterBody2D
 @onready var animateds: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player: CharacterBody2D =$"../Player"
+@onready var animatedp: AnimatedSprite2D = $"../Player/AnimatedSprite2D"
 
 var direction_p:int
 var dead:bool = false
-var hp = 20
-
+var hp = 3
+var playerinrange:bool
+var hit_reg:=false
 
 func _ready() -> void:
 	pass # Replace with function body.
@@ -13,7 +15,12 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("l"):
+	if animatedp.animation =="attack" and animatedp.frame==1 and not hit_reg and playerinrange ==true:
+		hp -=1
+		hit_reg=true
+	if animatedp.animation !="attack":
+		hit_reg=false
+	if hp == 0:
 		dead = true
 	if dead == true:
 		if animateds.animation != "death":
@@ -37,7 +44,10 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	print(player.health)
-
+	if global_position.distance_to(player.global_position) <= 100:
+		playerinrange=true
+	else:
+		playerinrange=false
 func _on_animated_sprite_2d_frame_changed() -> void:
 	if global_position.distance_to(player.global_position) <= 100:
 		if animateds.animation=="attack" and animateds.frame==4 or animateds.frame==8:

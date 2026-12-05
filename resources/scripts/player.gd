@@ -4,7 +4,7 @@ extends CharacterBody2D
 @onready var footstep: AudioStreamPlayer2D = $sounds/footstep
 
 @onready var animated: AnimatedSprite2D = $AnimatedSprite2D
-@export var health = 3
+@export var health = 300
 const SPEED = 550.0
 const JUMP_VELOCITY = -425.0
 var uloc = 0

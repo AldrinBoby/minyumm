@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bw2eek43bq8ax" path="res://resources/scripts/skull.gd" id="1_1oqq3"]
 [ext_resource type="Texture2D" uid="uid://bj7jsvirfdo3e" path="res://resources/assets/enemies/Skull/Idle 1 (52x54).png" id="1_hakjk"]
+[ext_resource type="Texture2D" uid="uid://kqix2lblutku" path="res://resources/assets/enemies/Skull/Hit (52x54).png" id="3_tfen6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1oqq3"]
 atlas = ExtResource("1_hakjk")
@@ -35,6 +36,26 @@ region = Rect2(312, 0, 52, 54)
 atlas = ExtResource("1_hakjk")
 region = Rect2(364, 0, 52, 54)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ehas"]
+atlas = ExtResource("3_tfen6")
+region = Rect2(0, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf4vw"]
+atlas = ExtResource("3_tfen6")
+region = Rect2(52, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80prv"]
+atlas = ExtResource("3_tfen6")
+region = Rect2(104, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5qxo"]
+atlas = ExtResource("3_tfen6")
+region = Rect2(156, 0, 52, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7x48"]
+atlas = ExtResource("3_tfen6")
+region = Rect2(208, 0, 52, 54)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_uvdhw"]
 animations = [{
 "frames": [{
@@ -65,6 +86,26 @@ animations = [{
 "loop": 1,
 "name": &"bounce",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ehas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf4vw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80prv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5qxo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7x48")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 8.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_da1iy"]
@@ -81,7 +122,6 @@ script = ExtResource("1_1oqq3")
 sprite_frames = SubResource("SpriteFrames_uvdhw")
 animation = &"bounce"
 autoplay = "bounce"
-frame_progress = 0.013563589
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=342194941]
 shape = SubResource("CircleShape2D_da1iy")
@@ -91,3 +131,5 @@ shape = SubResource("CircleShape2D_da1iy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dmg" unique_id=1585877319]
 shape = SubResource("CircleShape2D_uvdhw")
 debug_color = Color(0.95686275, 0, 0, 0.38039216)
+
+[connection signal="body_entered" from="dmg" to="." method="_on_dmg_body_entered"]

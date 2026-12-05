@@ -4,6 +4,7 @@ extends Node2D
 @onready var checkpoint: Area2D = $checkpoint
 @onready var checkpoint_2: Area2D = $checkpoint2
 @onready var playeranimation: AnimatedSprite2D = $Player/AnimatedSprite2D
+@onready var skeleton_minion: CharacterBody2D = $skeleton_minion
 
 var i = 0
 var time = 80

@@ -376,3 +376,5 @@ shape = SubResource("RectangleShape2D_uvdhw")
 
 [connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
+[connection signal="body_entered" from="ranged_attack" to="." method="_on_ranged_attack_body_entered"]
+[connection signal="body_exited" from="ranged_attack" to="." method="_on_ranged_attack_body_exited"]
