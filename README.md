@@ -18,7 +18,7 @@ The goal of the game is to defeat the boss, to reach there you have to avoid tra
 ```sh
 git clone https://github.com/AldrinBoby/minyumm.git
 ```
-##To import in godot
+## To import in godot
 1. open godot
 2. find the loction of the cloned repo 
 3. click on the project.godot file
