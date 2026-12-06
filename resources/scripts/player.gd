@@ -7,11 +7,13 @@ extends CharacterBody2D
 @export var health = 3
 const SPEED = 550.0
 const JUMP_VELOCITY = -425.0
-var uloc = 0
+
 func _ready() -> void:
 	$"..".respawn = global_position
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("buff"):
+		health+=6
 		
 # Add the gravity.
 	if not is_on_floor():
@@ -22,24 +24,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		jump.playing = 1
 		
-#cheats for testing
-	if Input.is_action_just_pressed("l"):
-		uloc += 1
-		match uloc:
-			1:
-				global_position = Vector2(-3556.0,573.0)
-			2:
-				global_position = Vector2(-2658.0,481.0)
-			3:
-				global_position = Vector2(-2182.0,490.0)
-			4:
-				global_position = Vector2(-1054.0,485.0)
-			5:
-				global_position = Vector2(109.0,521.0)
-			6:
-				global_position = Vector2(1085.0,508.0)
-			7:
-				uloc = 0
+
 # Get the input direction and handle the movement/deceleration.
 	var direction := Input.get_axis("a", "d")
 	if direction:
@@ -49,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED*delta*4)
 		
 #setting the animations
-	if Input.is_action_just_pressed("k"):
+	if Input.is_action_just_pressed("l"):
 			animated.play("attack")
 			velocity.x = 0
 			

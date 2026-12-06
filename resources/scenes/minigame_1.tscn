@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://gs8cdw27rgmk" path="res://resources/assets/swamp-game-tileset/3 Objects/Bushes/9.png" id="13_ax64p"]
 [ext_resource type="Script" uid="uid://bjhv35n4navrg" path="res://resources/scripts/player.gd" id="13_k22ne"]
 [ext_resource type="Texture2D" uid="uid://c60ps3au1gml8" path="res://resources/assets/character/-fall.png" id="14_3upjh"]
+[ext_resource type="AudioStream" uid="uid://cmvbthbpdb1e0" path="res://resources/assets/sounds/jungle-nature1.mp3" id="14_akcfm"]
 [ext_resource type="Texture2D" uid="uid://xh8furlftkf1" path="res://resources/assets/swamp-game-tileset/3 Objects/Willows/3.png" id="14_ax64p"]
 [ext_resource type="Script" uid="uid://dx7qga3l5exrp" path="res://resources/scripts/checkpoint.gd" id="14_m5x5l"]
 [ext_resource type="Texture2D" uid="uid://bs0qtlf6wib3w" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/Checkpoint/Checkpoint (Flag Out) (64x64).png" id="15_a7pc0"]
@@ -2076,6 +2077,12 @@ position = Vector2(-3545.9998, 505)
 scale = Vector2(3.698971, 3.3743947)
 script = ExtResource("13_k22ne")
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player" unique_id=2077881079]
+scale = Vector2(1, 0.99999994)
+stream = ExtResource("14_akcfm")
+volume_db = 4.86
+autoplay = true
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=884381415]
 position = Vector2(-1.5, 7)
 shape = SubResource("RectangleShape2D_8upip")
@@ -2109,6 +2116,19 @@ stream = ExtResource("20_p3pig")
 [node name="Timer" parent="Player" unique_id=1755403364 instance=ExtResource("4_d3q2q")]
 position = Vector2(-10.273127, -13.335726)
 scale = Vector2(0.30508795, 0.29757017)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=335058510]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Player/CanvasLayer" unique_id=1457566373]
+offset_left = -37.0
+offset_right = 320.0
+offset_bottom = 87.0
+theme_override_constants/outline_size = 30
+theme_override_fonts/normal_font = ExtResource("36_r12eh")
+theme_override_font_sizes/normal_font_size = 60
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="sprites" type="Node2D" parent="." unique_id=2116912315]
 position = Vector2(-3695, 652)

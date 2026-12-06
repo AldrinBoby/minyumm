@@ -4,7 +4,7 @@ extends Node2D
 @onready var checkpoint: Area2D = $checkpoint
 @onready var checkpoint_2: Area2D = $checkpoint2
 
-
+var uloc = 0
 var time = 80
 var respawn : Vector2
 
@@ -15,6 +15,26 @@ var respawn : Vector2
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	player.respawn()
+	$Player/CanvasLayer/RichTextLabel.text = "health: " + str(player.health)
+
+	#cheats for testing
+	if Input.is_action_just_pressed("traverse"):
+		uloc += 1
+		match uloc:
+			1:
+				player.global_position = Vector2(-3556.0,573.0)
+			2:
+				player.global_position = Vector2(-2658.0,481.0)
+			3:
+				player.global_position = Vector2(-2182.0,490.0)
+			4:
+				player.global_position = Vector2(-1054.0,485.0)
+			5:
+				player.global_position = Vector2(109.0,521.0)
+			6:
+				player.global_position = Vector2(1085.0,508.0)
+			7:
+				uloc = 0
 
 func _on_checkpoint_body_entered(body: Node2D) -> void:
 	if body == player:

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cd03g556muvfd"]
 
-[ext_resource type="Script" uid="uid://c05clapp2baar" path="res://resources/scripts/respawn_screen.gd" id="1_h0tk1"]
-[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="2_5674m"]
+[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="1_0k60t"]
+[ext_resource type="Script" uid="uid://dehqqka5qfw3y" path="res://resources/scripts/end_credits.gd" id="1_eje17"]
 
 [node name="respawn_screen" type="Control" unique_id=1603178271]
 layout_mode = 3
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_h0tk1")
+script = ExtResource("1_eje17")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=560777023]
 layout_mode = 0
@@ -18,33 +18,36 @@ offset_right = 1280.0
 offset_bottom = 720.0
 color = Color(0, 0, 0, 1)
 
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2015959713]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=3566719]
 layout_mode = 0
-offset_left = 284.0
-offset_top = 140.0
-offset_right = 1082.0
-offset_bottom = 248.0
-theme_override_colors/default_color = Color(0.597747, 0, 0.05298292, 1)
+offset_left = 184.0
+offset_top = 105.0
+offset_right = 985.0
+offset_bottom = 605.0
+theme_override_colors/default_color = Color(0.124474145, 0.37262735, 0, 1)
 theme_override_colors/font_outline_color = Color(0.103743516, 0.10374353, 0.103743516, 1)
 theme_override_constants/outline_size = 20
-theme_override_fonts/normal_font = ExtResource("2_5674m")
+theme_override_fonts/normal_font = ExtResource("1_0k60t")
 theme_override_font_sizes/normal_font_size = 100
 bbcode_enabled = true
-text = "[shake rate=50.0 level=20 connected=1] YOU DIED HUMAN [/shake]"
+text = "[shake rate=50.0 level=20 connected=1] VICTORY
+
+the real quest is about to come soon[/shake]"
 scroll_active = false
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1752093848]
+[node name="Button" type="Button" parent="." unique_id=1509292195]
 layout_mode = 0
-offset_left = 471.0
-offset_top = 283.0
-offset_right = 852.0
-offset_bottom = 632.0
+offset_left = 1139.0
+offset_top = 611.0
+offset_right = 1247.0
+offset_bottom = 693.0
+theme_override_fonts/font = ExtResource("1_0k60t")
+theme_override_font_sizes/font_size = 50
+text = "esc"
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=255510816]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.6745098, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_5674m")
-theme_override_font_sizes/font_size = 100
-text = "RESTART"
-
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

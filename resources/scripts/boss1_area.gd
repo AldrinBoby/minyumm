@@ -11,12 +11,14 @@ var time = 80
 var respawn : Vector2
 
 
-# Called when the node enters the scene tree for the first time
-	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	$Player/CanvasLayer/RichTextLabel.text = "health: " + str(player.health)
+	
 	player.respawn()
+	if $skeleton_minion.hp<=0 and $skull.hp<=0:
+		get_tree().change_scene_to_file("res://resources/scenes/end_credits.tscn") 
 
 
 func _on_checkpoint_body_entered(body: Node2D) -> void:

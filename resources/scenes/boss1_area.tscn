@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dd05664tuxf8n" path="res://resources/assets/swamp-game-tileset/1 Tiles/Tileset.png" id="9_ve5r4"]
 [ext_resource type="Texture2D" uid="uid://c1ejeb6lrl601" path="res://resources/assets/pixel_adventure pack/Terrain/Terrain (16x16).png" id="10_ymm6g"]
 [ext_resource type="Texture2D" uid="uid://c60ps3au1gml8" path="res://resources/assets/character/-fall.png" id="12_apavt"]
+[ext_resource type="AudioStream" uid="uid://clmn4f6htmbm" path="res://resources/assets/sounds/DavidKBD - InterstellarPack - 04 - Horsehead Nebula.ogg" id="13_1n04k"]
 [ext_resource type="Texture2D" uid="uid://b5jcwt22bwix4" path="res://resources/assets/character/idle.png" id="13_337ge"]
 [ext_resource type="Texture2D" uid="uid://bnvmpk16giptg" path="res://resources/assets/character/-jump.png" id="14_dlbpg"]
 [ext_resource type="Texture2D" uid="uid://djemfhcp0tm3u" path="res://resources/assets/pixel_adventure pack/Other/Dust Particle.png" id="15_0tjqw"]
@@ -16,6 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://pmv8y1044ied" path="res://resources/assets/sounds/jump_short.wav" id="17_nwrc2"]
 [ext_resource type="PackedScene" uid="uid://cetio67wxla03" path="res://resources/scenes/skeleton_minion.tscn" id="17_to6m8"]
 [ext_resource type="AudioStream" uid="uid://dtxrq85do77p6" path="res://resources/assets/sounds/foley_footstep_vinyl_4.wav" id="18_casko"]
+[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="19_kok6r"]
 [ext_resource type="PackedScene" uid="uid://dqf8a3q65xwum" path="res://resources/scenes/timer.tscn" id="19_moeed"]
 [ext_resource type="PackedScene" uid="uid://ctphycgp6t1v" path="res://resources/scenes/skull.tscn" id="19_yeqv4"]
 [ext_resource type="Script" uid="uid://dx7qga3l5exrp" path="res://resources/scripts/checkpoint.gd" id="20_42c7t"]
@@ -1570,6 +1572,13 @@ _data = {
 script = ExtResource("1_ypn5m")
 metadata/_edit_horizontal_guides_ = [73.0, 851.0]
 
+[node name="bosssfx" type="AudioStreamPlayer2D" parent="." unique_id=1620422896]
+position = Vector2(-3584, 5211)
+scale = Vector2(0.99999994, 0.9999998)
+stream = ExtResource("13_1n04k")
+autoplay = true
+max_distance = 4096.0
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=865891097]
 offset_left = -10459.001
 offset_top = -1129.0001
@@ -1637,6 +1646,19 @@ shadow_color = Color(0.8221045, 0, 0, 1)
 shadow_filter = 2
 texture = ExtResource("15_0tjqw")
 texture_scale = 2.4
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=1151612439]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Player/CanvasLayer" unique_id=291675767]
+offset_left = -37.0
+offset_right = 320.0
+offset_bottom = 87.0
+theme_override_constants/outline_size = 30
+theme_override_fonts/normal_font = ExtResource("19_kok6r")
+theme_override_font_sizes/normal_font_size = 60
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="checkpoint" type="Area2D" parent="." unique_id=1182526926]
 position = Vector2(-2122, 600)

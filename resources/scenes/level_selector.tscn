@@ -2,14 +2,58 @@
 
 [ext_resource type="Script" uid="uid://ce58jmxvwr2cw" path="res://resources/scripts/level_selector.gd" id="1_wasf7"]
 [ext_resource type="Texture2D" uid="uid://cwlw5kkbg1sfh" path="res://resources/assets/art by myself/3.png" id="3_j1gkq"]
-[ext_resource type="Script" uid="uid://b2w0sybd5udq1" path="res://resources/scripts/foreground.gd" id="3_tulsx"]
-[ext_resource type="Texture2D" uid="uid://b78qdwogaqo2" path="res://resources/assets/art by myself/2.png" id="4_40mqu"]
 [ext_resource type="Texture2D" uid="uid://rs80cjmworn" path="res://resources/assets/art by myself/1.png" id="5_1xa1s"]
-[ext_resource type="Script" uid="uid://5rkrc6oyspw0" path="res://resources/scripts/foreground_2.gd" id="5_85lyt"]
-[ext_resource type="Script" uid="uid://bjil1gsug80mg" path="res://resources/scripts/top.gd" id="7_j1gkq"]
+[ext_resource type="Texture2D" uid="uid://1fk4t022gy5n" path="res://resources/assets/pixel_adventure pack/Menu/Levels/01pressed.png" id="5_j1gkq"]
+[ext_resource type="AudioStream" uid="uid://cmvbthbpdb1e0" path="res://resources/assets/sounds/jungle-nature1.mp3" id="8_1xa1s"]
 [ext_resource type="Texture2D" uid="uid://d1ewjecqxdci5" path="res://resources/assets/pixel_adventure pack/Menu/Levels/01.png" id="8_40mqu"]
+[ext_resource type="Texture2D" uid="uid://cukcaoj2boyri" path="res://resources/assets/pixel_adventure pack/Menu/Text/Screenshot_20261206_163339.png" id="8_oaucy"]
 [ext_resource type="Texture2D" uid="uid://cv6ch1g62ihqv" path="res://resources/assets/pixel_adventure pack/Menu/Levels/50.png" id="9_oaucy"]
+[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="9_wasf7"]
 [ext_resource type="Texture2D" uid="uid://2yf6xmhdvckk" path="res://resources/assets/pixel_adventure pack/Menu/Levels/50hover.png" id="10_wasf7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exnxq"]
+atlas = ExtResource("5_1xa1s")
+region = Rect2(1354, 719, 237, 274)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4igc"]
+atlas = ExtResource("5_1xa1s")
+region = Rect2(-27, 0, 1773, 770)
+
+[sub_resource type="Animation" id="Animation_wasf7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3.6968899, -32.255375)]
+}
+
+[sub_resource type="Animation" id="Animation_box6p"]
+resource_name = "flip"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3.6968899, -32.255375), Vector2(3.6968899, -954.0457)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7uxwb"]
+_data = {
+&"RESET": SubResource("Animation_wasf7"),
+&"flip": SubResource("Animation_box6p")
+}
 
 [node name="level_selector" type="Control" unique_id=796816063]
 layout_mode = 3
@@ -20,22 +64,21 @@ script = ExtResource("1_wasf7")
 position = Vector2(637, 385.00003)
 scale = Vector2(0.786126, 0.786126)
 
-[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=722253306]
-offset_left = -1006.1999
-offset_top = -802.6703
-offset_right = -966.1999
-offset_bottom = -762.6703
-scale = Vector2(49.608196, 40.824314)
-color = Color(1, 1, 0.6862745, 1)
-
 [node name="ColorRect2" type="ColorRect" parent="Node2D" unique_id=449220927]
-visible = false
 offset_left = -1006.1999
 offset_top = -802.6703
 offset_right = -966.1999
 offset_bottom = -762.6703
 scale = Vector2(49.608196, 40.824314)
-color = Color(0.10980392, 0.33333334, 0, 1)
+color = Color(0.08149166, 0.26661947, 4.813075e-08, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=722253306]
+offset_left = -19.080933
+offset_top = -520.2728
+offset_right = -2.3109684
+offset_bottom = -494.06778
+scale = Vector2(49.608196, 40.824314)
+color = Color(0.3952827, 0, 0.04971634, 1)
 
 [node name="ColorRect3" type="ColorRect" parent="Node2D" unique_id=1022741655]
 visible = false
@@ -52,35 +95,64 @@ visible = false
 [node name="foreground" type="Sprite2D" parent="Node2D" unique_id=1535749001]
 visible = false
 texture = ExtResource("3_j1gkq")
-script = ExtResource("3_tulsx")
 
 [node name="foreground2" type="Sprite2D" parent="Node2D" unique_id=1867733598]
-visible = false
-texture = ExtResource("4_40mqu")
-script = ExtResource("5_85lyt")
+position = Vector2(553.3464, 352.36075)
+texture = SubResource("AtlasTexture_exnxq")
 
 [node name="top" type="Sprite2D" parent="Node2D" unique_id=61301870]
-texture = ExtResource("5_1xa1s")
-script = ExtResource("7_j1gkq")
+position = Vector2(-59.786846, -117.02962)
+texture = SubResource("AtlasTexture_t4igc")
 
 [node name="TextureButton" type="TextureButton" parent="Node2D/top" unique_id=1107783528]
-offset_left = -505.0081
-offset_top = -160.27968
-offset_right = -465.0081
-offset_bottom = -120.27968
+offset_left = -524.089
+offset_top = 94.13248
+offset_right = -484.089
+offset_bottom = 134.13248
 scale = Vector2(6.7117853, 6.7117853)
 texture_normal = ExtResource("8_40mqu")
+texture_pressed = ExtResource("8_40mqu")
+texture_hover = ExtResource("5_j1gkq")
 stretch_mode = 0
 
 [node name="TextureButton2" type="TextureButton" parent="Node2D/top" unique_id=39271706]
-offset_left = 437.58884
-offset_top = -179.3606
-offset_right = 477.58884
-offset_bottom = -139.3606
+offset_left = 447.76532
+offset_top = 40.705933
+offset_right = 487.76532
+offset_bottom = 80.70593
 scale = Vector2(6.7117853, 6.7117853)
 texture_normal = ExtResource("9_oaucy")
 texture_pressed = ExtResource("9_oaucy")
 texture_hover = ExtResource("10_wasf7")
 stretch_mode = 0
 
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D/top" unique_id=683816421]
+offset_left = -583.8758
+offset_top = 393.06674
+offset_right = 150.10321
+offset_bottom = 517.72864
+theme_override_constants/outline_size = 30
+theme_override_fonts/normal_font = ExtResource("9_wasf7")
+theme_override_font_sizes/normal_font_size = 50
+text = "Reach the end before the timer runs out"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=495590658]
+position = Vector2(3.6968899, -32.255375)
+scale = Vector2(0.884185, 0.884185)
+texture = ExtResource("8_oaucy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D/Sprite2D" unique_id=1967524614]
+libraries/ = SubResource("AnimationLibrary_7uxwb")
+autoplay = &"flip"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1184686499]
+scale = Vector2(1, 0.9999999)
+stream = ExtResource("8_1xa1s")
+volume_db = 4.86
+autoplay = true
+
 [connection signal="pressed" from="Node2D/top/TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Node2D/top/TextureButton2" to="." method="_on_texture_button_2_pressed"]

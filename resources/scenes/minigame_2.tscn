@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cc4xe0rwdyd6c" path="res://resources/assets/pixel_adventure pack/Traps/Saw/Off.png" id="7_mfut3"]
 [ext_resource type="Texture2D" uid="uid://dgnfr7e0uiri5" path="res://resources/assets/pixel_adventure pack/Traps/Saw/On (38x38).png" id="8_1vm75"]
 [ext_resource type="Texture2D" uid="uid://dd05664tuxf8n" path="res://resources/assets/swamp-game-tileset/1 Tiles/Tileset.png" id="11_e2vt4"]
+[ext_resource type="AudioStream" uid="uid://cmvbthbpdb1e0" path="res://resources/assets/sounds/jungle-nature1.mp3" id="12_8xjrs"]
 [ext_resource type="Texture2D" uid="uid://c1ejeb6lrl601" path="res://resources/assets/pixel_adventure pack/Terrain/Terrain (16x16).png" id="12_fk1hw"]
 [ext_resource type="Script" uid="uid://bjhv35n4navrg" path="res://resources/scripts/player.gd" id="13_57vu4"]
 [ext_resource type="Texture2D" uid="uid://c60ps3au1gml8" path="res://resources/assets/character/-fall.png" id="14_1yvny"]
@@ -19,10 +20,12 @@
 [ext_resource type="AudioStream" uid="uid://pmv8y1044ied" path="res://resources/assets/sounds/jump_short.wav" id="19_88f1p"]
 [ext_resource type="AudioStream" uid="uid://dtxrq85do77p6" path="res://resources/assets/sounds/foley_footstep_vinyl_4.wav" id="20_y2shv"]
 [ext_resource type="PackedScene" uid="uid://dqf8a3q65xwum" path="res://resources/scenes/timer.tscn" id="21_iqxhu"]
+[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="21_vf0lo"]
 [ext_resource type="PackedScene" uid="uid://cctc6cwhfmc0y" path="res://resources/scenes/misslies.tscn" id="21_vrxx2"]
 [ext_resource type="PackedScene" uid="uid://ywbwyxmxkeq4" path="res://resources/scenes/spike.tscn" id="22_tk4rh"]
 [ext_resource type="PackedScene" uid="uid://cbh0wpa8gk7tk" path="res://resources/scenes/jump_platform.tscn" id="23_2wnsd"]
 [ext_resource type="Texture2D" uid="uid://b028ud8iwjkrp" path="res://resources/assets/pixel_adventure pack/Traps/Platforms/Brown Off.png" id="26_1vm75"]
+[ext_resource type="PackedScene" uid="uid://covi822pxdnmd" path="res://resources/scenes/trophy.tscn" id="27_gxvsk"]
 [ext_resource type="Script" uid="uid://dx7qga3l5exrp" path="res://resources/scripts/checkpoint.gd" id="34_e4j8f"]
 [ext_resource type="Texture2D" uid="uid://bs0qtlf6wib3w" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/Checkpoint/Checkpoint (Flag Out) (64x64).png" id="35_wyg68"]
 [ext_resource type="Texture2D" uid="uid://b34th5yftx6ej" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/Checkpoint/Checkpoint (Flag Idle)(64x64).png" id="36_fugi3"]
@@ -1409,6 +1412,9 @@ size = Vector2(76.33333, 29)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_da1iy"]
 size = Vector2(3889, 1207)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0vqq"]
+size = Vector2(20, 253)
+
 [node name="minigame_2" type="Node2D" unique_id=1983877471]
 script = ExtResource("1_qx5kt")
 metadata/_edit_horizontal_guides_ = [73.0, 851.0]
@@ -1497,6 +1503,12 @@ position = Vector2(-3568, 617)
 scale = Vector2(3.698971, 3.3743947)
 script = ExtResource("13_57vu4")
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player" unique_id=161632932]
+scale = Vector2(1, 0.9999999)
+stream = ExtResource("12_8xjrs")
+volume_db = 4.86
+autoplay = true
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=884381415]
 position = Vector2(-1.5, 7)
 shape = SubResource("RectangleShape2D_8upip")
@@ -1530,6 +1542,19 @@ stream = ExtResource("20_y2shv")
 [node name="Timer" parent="Player" unique_id=1755403364 instance=ExtResource("21_iqxhu")]
 position = Vector2(-10.273127, -13.335726)
 scale = Vector2(0.30508795, 0.29757017)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=1947463119]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Player/CanvasLayer" unique_id=1392632862]
+offset_left = -37.0
+offset_right = 320.0
+offset_bottom = 87.0
+theme_override_constants/outline_size = 30
+theme_override_fonts/normal_font = ExtResource("21_vf0lo")
+theme_override_font_sizes/normal_font_size = 60
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="checkpoint" type="Area2D" parent="." unique_id=1182526926]
 position = Vector2(-3590, 582)
@@ -1664,6 +1689,19 @@ shape = SubResource("RectangleShape2D_gj32w")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=309528916]
 position = Vector2(6, 2025)
 shape = SubResource("RectangleShape2D_da1iy")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1357315993]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=709003925]
+position = Vector2(-95, 466)
+shape = SubResource("RectangleShape2D_b0vqq")
+
+[node name="trophy" parent="." unique_id=2032022471 instance=ExtResource("27_gxvsk")]
+position = Vector2(147, 447)
+scale = Vector2(4, 4)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=301820861]
+position = Vector2(-1217, 410)
 
 [connection signal="body_entered" from="saw/saw1" to="." method="_on_saw_1_body_entered"]
 [connection signal="body_entered" from="checkpoint" to="." method="_on_checkpoint_body_entered"]

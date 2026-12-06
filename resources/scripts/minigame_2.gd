@@ -7,14 +7,29 @@ extends Node2D
 var i = 0
 var time = 80
 var respawn : Vector2
-
+var uloc=0
 
 # Called when the node enters the scene tree for the first time
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	$Player/CanvasLayer/RichTextLabel.text = "health: " + str(player.health)
+
 	player.respawn()
+		#cheats for testing
+	if Input.is_action_just_pressed("traverse"):
+		uloc += 1
+		match uloc:
+			1:
+				player.global_position = Vector2(-3582.0,614.0)
+			2:
+				player.global_position = Vector2(-1926.0,601.0)
+			3:
+				player.global_position = Vector2(-1217.0,410.0)
+			4:
+				uloc = 0
+
 
 func _on_checkpoint_body_entered(body: Node2D) -> void:
 	if body == player:
