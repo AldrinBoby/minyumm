@@ -5,7 +5,7 @@ extends Node2D
 @onready var checkpoint_2: Area2D = $checkpoint2
 
 var i = 0
-var time = 80
+var time = Global.diff
 var respawn : Vector2
 var uloc=0
 

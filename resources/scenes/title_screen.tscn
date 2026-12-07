@@ -88,7 +88,7 @@ expand_mode = 1
 layout_mode = 0
 offset_right = 1154.0
 offset_bottom = 650.0
-color = Color(0, 0.78333104, 0.38704568, 1)
+color = Color(0, 0.78431374, 0.3882353, 1)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=160521228]
 modulate = Color(0.28235295, 1, 0.12156863, 0.16862746)
@@ -162,5 +162,6 @@ stream = ExtResource("4_iqkcy")
 [connection signal="mouse_entered" from="VBoxContainer/start" to="." method="_on_start_mouse_entered"]
 [connection signal="pressed" from="VBoxContainer/start" to="." method="_on_start_pressed"]
 [connection signal="mouse_entered" from="VBoxContainer/settings" to="." method="_on_settings_mouse_entered"]
+[connection signal="pressed" from="VBoxContainer/settings" to="." method="_on_settings_pressed"]
 [connection signal="mouse_entered" from="VBoxContainer/quit" to="." method="_on_quit_mouse_entered"]
 [connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]

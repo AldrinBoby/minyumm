@@ -5,7 +5,7 @@ extends Node2D
 @onready var checkpoint_2: Area2D = $checkpoint2
 
 var uloc = 0
-var time = 80
+var time = Global.diff
 var respawn : Vector2
 
 
@@ -16,6 +16,7 @@ var respawn : Vector2
 func _process(delta: float) -> void:
 	player.respawn()
 	$Player/CanvasLayer/RichTextLabel.text = "health: " + str(player.health)
+	print(player.health)
 
 	#cheats for testing
 	if Input.is_action_just_pressed("traverse"):

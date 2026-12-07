@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://cfcs510dcufd4"]
+
+[ext_resource type="Script" uid="uid://bidj8l0gjpy62" path="res://resources/scripts/settings.gd" id="1_ji44p"]
+[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="1_xefpq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dl3o8"]
+bg_color = Color(0.3441639, 0.6877916, 0.41476354, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+corner_detail = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xefpq"]
+bg_color = Color(0.85889715, 0.68436587, 0.1437301, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+corner_detail = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ji44p"]
+bg_color = Color(0.9998285, 0.28582025, 0.24105519, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+corner_detail = 9
+
+[node name="settings" type="Control" unique_id=1051248621]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ji44p")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=484579430]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.0627451, 0.8235294, 0.34901962, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1830814142]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 87.0
+offset_right = 1268.0
+offset_bottom = 305.0
+color = Color(6.256998e-07, 0.6163765, 0.29954913, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1014077920]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 69.0
+offset_right = 1276.0
+offset_bottom = 358.0
+theme_override_colors/font_outline_color = Color(0.99215686, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("1_xefpq")
+theme_override_font_sizes/normal_font_size = 100
+text = "Choose your difficulty"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1470922629]
+layout_mode = 0
+offset_left = -198.0
+offset_top = 428.0
+offset_right = 678.0
+offset_bottom = 521.0
+theme_override_colors/font_outline_color = Color(0.643189, 0.40011775, 0.8333428, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("1_xefpq")
+theme_override_font_sizes/normal_font_size = 70
+text = "70s"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1036257739]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 428.0
+offset_right = 1116.0
+offset_bottom = 521.0
+theme_override_colors/font_outline_color = Color(0.643189, 0.40011775, 0.8333428, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("1_xefpq")
+theme_override_font_sizes/normal_font_size = 70
+text = "40s"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="." unique_id=1544067005]
+layout_mode = 0
+offset_left = 678.0
+offset_top = 428.0
+offset_right = 1554.0
+offset_bottom = 521.0
+theme_override_colors/font_outline_color = Color(0.643189, 0.40011775, 0.8333428, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("1_xefpq")
+theme_override_font_sizes/normal_font_size = 70
+text = "20s"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1751100516]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 340.0
+offset_right = 1199.0
+offset_bottom = 428.0
+theme_override_constants/separation = 199
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1232375261]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.4109893, 0.94211197, 1.540184e-06, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("1_xefpq")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/hover = SubResource("StyleBoxFlat_dl3o8")
+text = "Easy"
+
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=55184074]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.91118264, 0.7700058, 0.34451428, 1)
+theme_override_colors/font_outline_color = Color(0.7209846, 0.54897743, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("1_xefpq")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/hover = SubResource("StyleBoxFlat_xefpq")
+text = "Medium"
+
+[node name="Button3" type="Button" parent="HBoxContainer" unique_id=1233828206]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.9998972, 0.35721552, 0.29245883, 1)
+theme_override_colors/font_outline_color = Color(0.87734646, 2.9119105e-06, 1.92523e-07, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("1_xefpq")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/hover = SubResource("StyleBoxFlat_ji44p")
+text = "Hard"
+
+[connection signal="pressed" from="HBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button3" to="." method="_on_button_3_pressed"]
