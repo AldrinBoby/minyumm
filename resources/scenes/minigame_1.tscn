@@ -2146,14 +2146,9 @@ scale = Vector2(1.0655086, 1.1847502)
 texture = ExtResource("22_swlna")
 
 [node name="6" type="Sprite2D" parent="sprites" unique_id=41484457]
-position = Vector2(141.39978, -4.8941345)
+position = Vector2(187.06584, -3.0588365)
 scale = Vector2(1.4969896, 1.6645187)
 texture = ExtResource("23_q4cin")
-
-[node name="7" type="Sprite2D" parent="sprites" unique_id=1734702374]
-position = Vector2(149.10242, 5.50589)
-scale = Vector2(0.98158467, 1.0914344)
-texture = ExtResource("24_8k3wh")
 
 [node name="8" type="Sprite2D" parent="sprites" unique_id=572486034]
 position = Vector2(134.79749, 5.5059204)
@@ -2185,8 +2180,18 @@ position = Vector2(-156.25476, -91.15311)
 scale = Vector2(2.1345446, 2.3734226)
 texture = ExtResource("14_ax64p")
 
+[node name="17" type="Sprite2D" parent="sprites" unique_id=31510355]
+position = Vector2(3094.2886, -233.69466)
+scale = Vector2(2.1345446, 2.3734226)
+texture = ExtResource("14_ax64p")
+
 [node name="9" type="Sprite2D" parent="sprites" unique_id=2000644628]
 position = Vector2(153.50407, -4.2823644)
+scale = Vector2(1.0958773, 1.4560032)
+texture = ExtResource("13_ax64p")
+
+[node name="18" type="Sprite2D" parent="sprites" unique_id=19488001]
+position = Vector2(2704.7517, -34.258904)
 scale = Vector2(1.0958773, 1.4560032)
 texture = ExtResource("13_ax64p")
 

@@ -26,9 +26,17 @@
 [ext_resource type="PackedScene" uid="uid://cbh0wpa8gk7tk" path="res://resources/scenes/jump_platform.tscn" id="23_2wnsd"]
 [ext_resource type="Texture2D" uid="uid://b028ud8iwjkrp" path="res://resources/assets/pixel_adventure pack/Traps/Platforms/Brown Off.png" id="26_1vm75"]
 [ext_resource type="PackedScene" uid="uid://covi822pxdnmd" path="res://resources/scenes/trophy.tscn" id="27_gxvsk"]
+[ext_resource type="Texture2D" uid="uid://c16ffemqohinn" path="res://resources/assets/swamp-game-tileset/3 Objects/Willows/2.png" id="30_y3sgl"]
+[ext_resource type="Texture2D" uid="uid://evedh2462b6a" path="res://resources/assets/swamp-game-tileset/3 Objects/Ridges/3.png" id="31_htnxa"]
+[ext_resource type="Texture2D" uid="uid://d4h2jwdayslao" path="res://resources/assets/swamp-game-tileset/3 Objects/Pointers/1.png" id="32_xlfwo"]
 [ext_resource type="Script" uid="uid://dx7qga3l5exrp" path="res://resources/scripts/checkpoint.gd" id="34_e4j8f"]
+[ext_resource type="Texture2D" uid="uid://xh8furlftkf1" path="res://resources/assets/swamp-game-tileset/3 Objects/Willows/3.png" id="35_0ttyv"]
 [ext_resource type="Texture2D" uid="uid://bs0qtlf6wib3w" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/Checkpoint/Checkpoint (Flag Out) (64x64).png" id="35_wyg68"]
+[ext_resource type="Texture2D" uid="uid://gs8cdw27rgmk" path="res://resources/assets/swamp-game-tileset/3 Objects/Bushes/9.png" id="36_0t75e"]
 [ext_resource type="Texture2D" uid="uid://b34th5yftx6ej" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/Checkpoint/Checkpoint (Flag Idle)(64x64).png" id="36_fugi3"]
+[ext_resource type="Texture2D" uid="uid://ce0tqql1k0rtf" path="res://resources/assets/swamp-game-tileset/3 Objects/Bushes/5.png" id="37_mwfph"]
+[ext_resource type="Texture2D" uid="uid://b5tbwwu4qsc2v" path="res://resources/assets/swamp-game-tileset/3 Objects/Willows/1.png" id="39_lbxdx"]
+[ext_resource type="Texture2D" uid="uid://cynv3d7wwyqwf" path="res://resources/assets/swamp-game-tileset/3 Objects/Boxes/3.png" id="40_di12a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nu71u"]
 atlas = ExtResource("7_mfut3")
@@ -1470,6 +1478,11 @@ position = Vector2(-612, 385)
 scale = Vector2(2, 2)
 texture = ExtResource("6_lbxdx")
 
+[node name="16" type="Sprite2D" parent="." unique_id=1696376234]
+position = Vector2(-872, 386.0001)
+scale = Vector2(2.691257, 2.6912568)
+texture = ExtResource("35_0ttyv")
+
 [node name="saw" type="AnimatableBody2D" parent="." unique_id=349346603]
 position = Vector2(-1043.9999, 619)
 scale = Vector2(3.5113275, 3.5113275)
@@ -1700,8 +1713,54 @@ shape = SubResource("RectangleShape2D_b0vqq")
 position = Vector2(147, 447)
 scale = Vector2(4, 4)
 
-[node name="Node2D" type="Node2D" parent="." unique_id=301820861]
-position = Vector2(-1217, 410)
+[node name="sprites" type="Node2D" parent="." unique_id=1755268823]
+position = Vector2(-3695, 652)
+scale = Vector2(1.8175421, 1.6346117)
+
+[node name="2" type="Sprite2D" parent="sprites" unique_id=1896946446]
+position = Vector2(250.33807, -44.047165)
+scale = Vector2(1.8111802, 2.0138705)
+texture = ExtResource("30_y3sgl")
+
+[node name="5" type="Sprite2D" parent="sprites" unique_id=447441529]
+position = Vector2(473.71667, -11.01179)
+scale = Vector2(1.0655086, 1.1847502)
+texture = ExtResource("31_htnxa")
+
+[node name="6" type="Sprite2D" parent="sprites" unique_id=1851592381]
+position = Vector2(588.157, -3.0588362)
+scale = Vector2(1.4969896, 1.6645187)
+texture = ExtResource("32_xlfwo")
+
+[node name="4" type="Sprite2D" parent="sprites" unique_id=2013293405]
+position = Vector2(-247.58719, -92.37668)
+scale = Vector2(2.1345446, 2.3734226)
+texture = ExtResource("35_0ttyv")
+
+[node name="7" type="Sprite2D" parent="sprites" unique_id=1989233284]
+position = Vector2(801.08185, -90.54138)
+scale = Vector2(2.1345446, 2.3734226)
+texture = ExtResource("35_0ttyv")
+flip_h = true
+
+[node name="9" type="Sprite2D" parent="sprites" unique_id=1233906572]
+position = Vector2(176.61221, -6.1176624)
+scale = Vector2(1.0958773, 1.4560032)
+texture = ExtResource("36_0t75e")
+
+[node name="14" type="Sprite2D" parent="sprites" unique_id=1830355535]
+position = Vector2(1817.8396, -64.847206)
+scale = Vector2(1.2278063, 1.3652109)
+texture = ExtResource("37_mwfph")
+
+[node name="15" type="Sprite2D" parent="sprites" unique_id=1571039005]
+position = Vector2(1738.0616, 102.16494)
+scale = Vector2(2.0605805, 2.291181)
+texture = ExtResource("39_lbxdx")
+
+[node name="3" type="Sprite2D" parent="sprites" unique_id=13369025]
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("40_di12a")
 
 [connection signal="body_entered" from="saw/saw1" to="." method="_on_saw_1_body_entered"]
 [connection signal="body_entered" from="checkpoint" to="." method="_on_checkpoint_body_entered"]
