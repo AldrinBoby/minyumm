@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bw2eek43bq8ax" path="res://resources/scripts/skull.gd" id="1_1oqq3"]
 [ext_resource type="Texture2D" uid="uid://bj7jsvirfdo3e" path="res://resources/assets/enemies/Skull/Idle 1 (52x54).png" id="1_hakjk"]
 [ext_resource type="Texture2D" uid="uid://kqix2lblutku" path="res://resources/assets/enemies/Skull/Hit (52x54).png" id="3_tfen6"]
+[ext_resource type="Texture2D" uid="uid://djemfhcp0tm3u" path="res://resources/assets/pixel_adventure pack/Other/Dust Particle.png" id="4_4rd8u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1oqq3"]
 atlas = ExtResource("1_hakjk")
@@ -114,6 +115,43 @@ radius = 12.0415945
 [sub_resource type="CircleShape2D" id="CircleShape2D_uvdhw"]
 radius = 21.0
 
+[sub_resource type="Animation" id="Animation_sg3sn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_6q3l5"]
+resource_name = "arise"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.3666667, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.43, 0.0, 0.43]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ojwou"]
+_data = {
+&"RESET": SubResource("Animation_sg3sn"),
+&"arise": SubResource("Animation_6q3l5")
+}
+
 [node name="skull" type="CharacterBody2D" unique_id=1759920793]
 collision_layer = 8
 script = ExtResource("1_1oqq3")
@@ -131,5 +169,21 @@ shape = SubResource("CircleShape2D_da1iy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dmg" unique_id=1585877319]
 shape = SubResource("CircleShape2D_uvdhw")
 debug_color = Color(0.95686275, 0, 0, 0.38039216)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=789713258]
+visible = false
+position = Vector2(-0.811036, 7.7050834)
+scale = Vector2(2.9193678, 2.9193678)
+color = Color(15.955257, 8.719085, 4.737341, 1)
+energy = 0.0
+blend_mode = 2
+shadow_enabled = true
+shadow_color = Color(0.8221045, 0, 0, 1)
+shadow_filter = 2
+texture = ExtResource("4_4rd8u")
+texture_scale = 2.4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PointLight2D" unique_id=243675075]
+libraries/ = SubResource("AnimationLibrary_ojwou")
 
 [connection signal="body_entered" from="dmg" to="." method="_on_dmg_body_entered"]

@@ -15,8 +15,6 @@ var respawn : Vector2
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	player.respawn()
-	$Player/CanvasLayer/RichTextLabel.text = "health: " + str(player.health)
-	print(player.health)
 
 	#cheats for testing
 	if Input.is_action_just_pressed("traverse"):
@@ -36,7 +34,16 @@ func _process(delta: float) -> void:
 				player.global_position = Vector2(1085.0,508.0)
 			7:
 				uloc = 0
-
+	match player.health:
+		2:
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.hide()
+		1:
+			$Player/CanvasLayer/HBoxContainer/TextureButton2.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.hide()
+		3:
+			$Player/CanvasLayer/HBoxContainer/TextureButton.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton2.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.show()
 func _on_checkpoint_body_entered(body: Node2D) -> void:
 	if body == player:
 		respawn = checkpoint.global_position

@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://bbe5i04g5tift" path="res://resources/assets/swamp-game-tileset/3 Objects/Fence/1.png" id="23_gbhs1"]
 [ext_resource type="Texture2D" uid="uid://d4h2jwdayslao" path="res://resources/assets/swamp-game-tileset/3 Objects/Pointers/1.png" id="23_q4cin"]
 [ext_resource type="Texture2D" uid="uid://d4eh65jijy6k0" path="res://resources/assets/swamp-game-tileset/3 Objects/Grass/2.png" id="24_8k3wh"]
+[ext_resource type="Texture2D" uid="uid://ceath5nfav14i" path="res://resources/assets/art by myself/heart.png" id="24_akcfm"]
 [ext_resource type="Texture2D" uid="uid://b5tbwwu4qsc2v" path="res://resources/assets/swamp-game-tileset/3 Objects/Willows/1.png" id="24_mvmgs"]
 [ext_resource type="Texture2D" uid="uid://dddw01i0qjwu3" path="res://resources/assets/swamp-game-tileset/3 Objects/Grass/1.png" id="25_s2u8w"]
 [ext_resource type="Texture2D" uid="uid://c2g15uixdh06h" path="res://resources/assets/pixel_adventure pack/Traps/Falling Platforms/Off.png" id="26_swlna"]
@@ -2119,17 +2120,23 @@ scale = Vector2(0.30508795, 0.29757017)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=335058510]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Player/CanvasLayer" unique_id=1457566373]
-offset_left = -37.0
-offset_right = 320.0
-offset_bottom = 87.0
-theme_override_constants/outline_size = 30
-theme_override_fonts/normal_font = ExtResource("36_r12eh")
-theme_override_font_sizes/normal_font_size = 60
-text = "helth"
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="HBoxContainer" type="HBoxContainer" parent="Player/CanvasLayer" unique_id=1710638008]
+offset_left = -3.0517578e-05
+offset_right = 608.0
+offset_bottom = 200.0
+scale = Vector2(0.4184358, 0.4184358)
+
+[node name="TextureButton" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=607821663]
+layout_mode = 2
+texture_normal = ExtResource("24_akcfm")
+
+[node name="TextureButton2" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=1179123273]
+layout_mode = 2
+texture_normal = ExtResource("24_akcfm")
+
+[node name="TextureButton3" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=762196372]
+layout_mode = 2
+texture_normal = ExtResource("24_akcfm")
 
 [node name="sprites" type="Node2D" parent="." unique_id=2116912315]
 position = Vector2(-3695, 652)

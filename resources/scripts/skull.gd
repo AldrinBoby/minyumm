@@ -8,6 +8,7 @@ var direction= Vector2(1,1).normalized()
 var speed = 700
 var hit_reg = false
 var playerinrange = false
+var max_hp = 2
 var hp=2
 var dead
 # Called when the node enters the scene tree for the first time.

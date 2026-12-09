@@ -14,7 +14,16 @@ var respawn : Vector2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$Player/CanvasLayer/RichTextLabel.text = "health: " + str(player.health)
+	match player.health:
+		2:
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.hide()
+		1:
+			$Player/CanvasLayer/HBoxContainer/TextureButton2.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.hide()
+		3:
+			$Player/CanvasLayer/HBoxContainer/TextureButton.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton2.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.show()
 	
 	player.respawn()
 	if $skeleton_minion.hp<=0 and $skull.hp<=0:

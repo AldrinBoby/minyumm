@@ -11,16 +11,17 @@
 [ext_resource type="AudioStream" uid="uid://clmn4f6htmbm" path="res://resources/assets/sounds/DavidKBD - InterstellarPack - 04 - Horsehead Nebula.ogg" id="13_1n04k"]
 [ext_resource type="Texture2D" uid="uid://b5jcwt22bwix4" path="res://resources/assets/character/idle.png" id="13_337ge"]
 [ext_resource type="Texture2D" uid="uid://bnvmpk16giptg" path="res://resources/assets/character/-jump.png" id="14_dlbpg"]
-[ext_resource type="Texture2D" uid="uid://djemfhcp0tm3u" path="res://resources/assets/pixel_adventure pack/Other/Dust Particle.png" id="15_0tjqw"]
 [ext_resource type="Texture2D" uid="uid://dibbqyho6j3x7" path="res://resources/assets/character/run.png" id="15_7kirh"]
 [ext_resource type="AudioStream" uid="uid://dungj546q6qd1" path="res://resources/assets/sounds/Hit31.wav" id="16_kt6sg"]
 [ext_resource type="AudioStream" uid="uid://pmv8y1044ied" path="res://resources/assets/sounds/jump_short.wav" id="17_nwrc2"]
 [ext_resource type="PackedScene" uid="uid://cetio67wxla03" path="res://resources/scenes/skeleton_minion.tscn" id="17_to6m8"]
 [ext_resource type="AudioStream" uid="uid://dtxrq85do77p6" path="res://resources/assets/sounds/foley_footstep_vinyl_4.wav" id="18_casko"]
-[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="19_kok6r"]
+[ext_resource type="Texture2D" uid="uid://ceath5nfav14i" path="res://resources/assets/art by myself/heart.png" id="19_kok6r"]
 [ext_resource type="PackedScene" uid="uid://dqf8a3q65xwum" path="res://resources/scenes/timer.tscn" id="19_moeed"]
+[ext_resource type="Script" uid="uid://rue66kgvim3r" path="res://resources/scripts/progress_bar.gd" id="19_prmnp"]
 [ext_resource type="PackedScene" uid="uid://ctphycgp6t1v" path="res://resources/scenes/skull.tscn" id="19_yeqv4"]
 [ext_resource type="Script" uid="uid://dx7qga3l5exrp" path="res://resources/scripts/checkpoint.gd" id="20_42c7t"]
+[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="20_prmnp"]
 [ext_resource type="Texture2D" uid="uid://bs0qtlf6wib3w" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/Checkpoint/Checkpoint (Flag Out) (64x64).png" id="21_wlbqu"]
 [ext_resource type="Texture2D" uid="uid://b34th5yftx6ej" path="res://resources/assets/pixel_adventure pack/Items/Checkpoints/Checkpoint/Checkpoint (Flag Idle)(64x64).png" id="22_gp7rf"]
 
@@ -1258,6 +1259,14 @@ animations = [{
 "speed": 16.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prmnp"]
+bg_color = Color(0.63529414, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.0703296, 1.92523e-07, 0.45468533, 1)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tfu3e"]
 atlas = ExtResource("21_wlbqu")
 region = Rect2(0, 0, 64, 64)
@@ -1631,34 +1640,56 @@ volume_db = 1.944
 stream = ExtResource("18_casko")
 
 [node name="Timer" parent="Player" unique_id=1755403364 instance=ExtResource("19_moeed")]
+visible = false
 position = Vector2(-10.273127, -13.335726)
 scale = Vector2(0.30508795, 0.29757017)
 
-[node name="PointLight2D" type="PointLight2D" parent="Player" unique_id=485151844]
-visible = false
-position = Vector2(-0.811036, 7.7050834)
-scale = Vector2(2.9193678, 2.9193678)
-color = Color(18.892157, 1.3128003, 10.722396, 1)
-energy = 1.4
-blend_mode = 2
-shadow_enabled = true
-shadow_color = Color(0.8221045, 0, 0, 1)
-shadow_filter = 2
-texture = ExtResource("15_0tjqw")
-texture_scale = 2.4
+[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=1307514718]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=1151612439]
+[node name="HBoxContainer" type="HBoxContainer" parent="Player/CanvasLayer" unique_id=312346765]
+offset_left = -1.0000305
+offset_right = 607.0
+offset_bottom = 200.0
+scale = Vector2(0.4184358, 0.4184358)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Player/CanvasLayer" unique_id=291675767]
-offset_left = -37.0
-offset_right = 320.0
-offset_bottom = 87.0
-theme_override_constants/outline_size = 30
-theme_override_fonts/normal_font = ExtResource("19_kok6r")
-theme_override_font_sizes/normal_font_size = 60
-scroll_active = false
+[node name="TextureButton" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=375640915]
+layout_mode = 2
+texture_normal = ExtResource("19_kok6r")
+
+[node name="TextureButton2" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=972652739]
+layout_mode = 2
+texture_normal = ExtResource("19_kok6r")
+
+[node name="TextureButton3" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=1866963534]
+layout_mode = 2
+texture_normal = ExtResource("19_kok6r")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Player/CanvasLayer" unique_id=1831680949]
+offset_left = 341.0
+offset_top = 40.0
+offset_right = 884.0
+offset_bottom = 205.0
+
+[node name="boss health" type="ProgressBar" parent="Player/CanvasLayer/VBoxContainer" unique_id=1035053057]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0.28627452, 1)
+theme_override_constants/outline_size = 10
+theme_override_styles/fill = SubResource("StyleBoxFlat_prmnp")
+script = ExtResource("19_prmnp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Player/CanvasLayer" unique_id=934087066]
+offset_left = 341.0
+offset_top = 7.0
+offset_right = 884.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0, 0, 0.2509804, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("20_prmnp")
+theme_override_font_sizes/normal_font_size = 30
+text = "THE SKULL"
 horizontal_alignment = 1
-vertical_alignment = 1
+vertical_alignment = 2
 
 [node name="checkpoint" type="Area2D" parent="." unique_id=1182526926]
 position = Vector2(-2122, 600)

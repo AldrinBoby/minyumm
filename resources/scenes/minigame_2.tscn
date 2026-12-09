@@ -20,8 +20,8 @@
 [ext_resource type="AudioStream" uid="uid://pmv8y1044ied" path="res://resources/assets/sounds/jump_short.wav" id="19_88f1p"]
 [ext_resource type="AudioStream" uid="uid://dtxrq85do77p6" path="res://resources/assets/sounds/foley_footstep_vinyl_4.wav" id="20_y2shv"]
 [ext_resource type="PackedScene" uid="uid://dqf8a3q65xwum" path="res://resources/scenes/timer.tscn" id="21_iqxhu"]
-[ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="21_vf0lo"]
 [ext_resource type="PackedScene" uid="uid://cctc6cwhfmc0y" path="res://resources/scenes/misslies.tscn" id="21_vrxx2"]
+[ext_resource type="Texture2D" uid="uid://ceath5nfav14i" path="res://resources/assets/art by myself/heart.png" id="22_c5cah"]
 [ext_resource type="PackedScene" uid="uid://ywbwyxmxkeq4" path="res://resources/scenes/spike.tscn" id="22_tk4rh"]
 [ext_resource type="PackedScene" uid="uid://cbh0wpa8gk7tk" path="res://resources/scenes/jump_platform.tscn" id="23_2wnsd"]
 [ext_resource type="Texture2D" uid="uid://b028ud8iwjkrp" path="res://resources/assets/pixel_adventure pack/Traps/Platforms/Brown Off.png" id="26_1vm75"]
@@ -1556,18 +1556,25 @@ stream = ExtResource("20_y2shv")
 position = Vector2(-10.273127, -13.335726)
 scale = Vector2(0.30508795, 0.29757017)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=1947463119]
+[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=1253260450]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Player/CanvasLayer" unique_id=1392632862]
-offset_left = -37.0
-offset_right = 320.0
-offset_bottom = 87.0
-theme_override_constants/outline_size = 30
-theme_override_fonts/normal_font = ExtResource("21_vf0lo")
-theme_override_font_sizes/normal_font_size = 60
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="HBoxContainer" type="HBoxContainer" parent="Player/CanvasLayer" unique_id=1934484840]
+offset_left = -3.0517578e-05
+offset_right = 608.0
+offset_bottom = 200.0
+scale = Vector2(0.4184358, 0.4184358)
+
+[node name="TextureButton" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=1105307038]
+layout_mode = 2
+texture_normal = ExtResource("22_c5cah")
+
+[node name="TextureButton2" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=1543900130]
+layout_mode = 2
+texture_normal = ExtResource("22_c5cah")
+
+[node name="TextureButton3" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=595831755]
+layout_mode = 2
+texture_normal = ExtResource("22_c5cah")
 
 [node name="checkpoint" type="Area2D" parent="." unique_id=1182526926]
 position = Vector2(-3590, 582)

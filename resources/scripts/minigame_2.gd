@@ -14,7 +14,7 @@ var uloc=0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$Player/CanvasLayer/RichTextLabel.text = "health: " + str(player.health)
+
 
 	player.respawn()
 		#cheats for testing
@@ -29,7 +29,16 @@ func _process(delta: float) -> void:
 				player.global_position = Vector2(-1217.0,410.0)
 			4:
 				uloc = 0
-
+	match player.health:
+		2:
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.hide()
+		1:
+			$Player/CanvasLayer/HBoxContainer/TextureButton2.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.hide()
+		3:
+			$Player/CanvasLayer/HBoxContainer/TextureButton.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton2.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.show()
 
 func _on_checkpoint_body_entered(body: Node2D) -> void:
 	if body == player:

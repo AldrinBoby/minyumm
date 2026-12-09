@@ -26,7 +26,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_cpwov"]
 resource_name = "swing"
-length = 1.8
+length = 1.3
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -35,7 +35,7 @@ tracks/0/path = NodePath("Node2D2:rotation")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.7666667),
+"times": PackedFloat32Array(0, 1.2666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-2.0943952, 2.0943952]
