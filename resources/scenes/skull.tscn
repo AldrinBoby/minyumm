@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bw2eek43bq8ax" path="res://resources/scripts/skull.gd" id="1_1oqq3"]
 [ext_resource type="Texture2D" uid="uid://bj7jsvirfdo3e" path="res://resources/assets/enemies/Skull/Idle 1 (52x54).png" id="1_hakjk"]
 [ext_resource type="Texture2D" uid="uid://kqix2lblutku" path="res://resources/assets/enemies/Skull/Hit (52x54).png" id="3_tfen6"]
-[ext_resource type="Texture2D" uid="uid://djemfhcp0tm3u" path="res://resources/assets/pixel_adventure pack/Other/Dust Particle.png" id="4_4rd8u"]
+[ext_resource type="Texture2D" uid="uid://bedu7wx0xg8e3" path="res://resources/assets/enemies/Skull/white.png" id="4_4rd8u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1oqq3"]
 atlas = ExtResource("1_hakjk")
@@ -140,10 +140,10 @@ tracks/0/path = NodePath(".:energy")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.76666665, 1.3666667, 1.9666667),
+"times": PackedFloat32Array(0, 0.75, 1.3666667, 2),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.43, 0.0, 0.43]
+"values": [0.0, 0.2, 0.0, 0.2]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ojwou"]
@@ -185,5 +185,6 @@ texture_scale = 2.4
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PointLight2D" unique_id=243675075]
 libraries/ = SubResource("AnimationLibrary_ojwou")
+autoplay = &"arise"
 
 [connection signal="body_entered" from="dmg" to="." method="_on_dmg_body_entered"]

@@ -12,6 +12,7 @@ func _ready() -> void:
 	$"..".respawn = global_position
 
 func _physics_process(delta: float) -> void:
+	print(health)
 	if Input.is_action_just_pressed("buff"):
 		health+=6
 		

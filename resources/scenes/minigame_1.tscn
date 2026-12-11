@@ -46,6 +46,7 @@
 [ext_resource type="Texture2D" uid="uid://cv6ch1g62ihqv" path="res://resources/assets/pixel_adventure pack/Menu/Levels/50.png" id="35_kd8oj"]
 [ext_resource type="FontFile" uid="uid://d3oy8t06apepv" path="res://resources/assets/fonts/LowresPixel-Regular.otf" id="36_r12eh"]
 [ext_resource type="Texture2D" uid="uid://2yf6xmhdvckk" path="res://resources/assets/pixel_adventure pack/Menu/Levels/50hover.png" id="37_woqg5"]
+[ext_resource type="PackedScene" uid="uid://cuf850k4u6sgw" path="res://resources/scenes/health_buff.tscn" id="47_efd08"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bcibv"]
 
@@ -2430,6 +2431,9 @@ theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
 text = "[shake rate=20.0 level=10 connected=1]BOSS LEVEL[/shake]"
 scroll_active = false
+
+[node name="health_buff" parent="." unique_id=1171995363 instance=ExtResource("47_efd08")]
+position = Vector2(-3401, 617)
 
 [connection signal="body_entered" from="chain_trap/ball" to="." method="_on_ball_body_entered"]
 [connection signal="body_entered" from="saw/saw" to="." method="_on_saw_body_entered"]
