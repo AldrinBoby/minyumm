@@ -1615,9 +1615,6 @@ tile_set = SubResource("TileSet_tnahs")
 [node name="skeleton_minion" parent="." unique_id=687174295 instance=ExtResource("17_to6m8")]
 position = Vector2(-3241.0002, 5633.0005)
 
-[node name="skeleton_minion2" parent="." unique_id=106382397 instance=ExtResource("17_to6m8")]
-position = Vector2(-7024.0005, 5498.0005)
-
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2072494263]
 position = Vector2(-3678, 627)
 scale = Vector2(3.698971, 3.3743947)
@@ -1674,6 +1671,18 @@ layout_mode = 2
 texture_normal = ExtResource("19_kok6r")
 
 [node name="TextureButton3" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=1866963534]
+layout_mode = 2
+texture_normal = ExtResource("19_kok6r")
+
+[node name="TextureButton4" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=1876856742]
+layout_mode = 2
+texture_normal = ExtResource("19_kok6r")
+
+[node name="TextureButton5" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=111696970]
+layout_mode = 2
+texture_normal = ExtResource("19_kok6r")
+
+[node name="TextureButton6" type="TextureButton" parent="Player/CanvasLayer/HBoxContainer" unique_id=1295251641]
 layout_mode = 2
 texture_normal = ExtResource("19_kok6r")
 
@@ -1783,7 +1792,13 @@ color = Color(0, 0, 0, 0)
 libraries/ = SubResource("AnimationLibrary_bg1ql")
 
 [node name="health_buff" parent="." unique_id=1171995363 instance=ExtResource("25_3qytr")]
-position = Vector2(-4042, 5622)
+position = Vector2(-4105, 5588)
+
+[node name="health_buff2" parent="." unique_id=1551401427 instance=ExtResource("25_3qytr")]
+position = Vector2(-3080, 5580)
+
+[node name="health_buff3" parent="." unique_id=1415709397 instance=ExtResource("25_3qytr")]
+position = Vector2(-3655, 5625)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1960558827]
 collision_layer = 2
@@ -1801,9 +1816,6 @@ shape = SubResource("RectangleShape2D_da1iy")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1849281576]
 position = Vector2(-3611, 5748)
 shape = SubResource("RectangleShape2D_b0vqq")
-
-[node name="Node2D" type="Node2D" parent="." unique_id=959463912]
-position = Vector2(-3927, 5437)
 
 [connection signal="body_entered" from="checkpoint" to="." method="_on_checkpoint_body_entered"]
 [connection signal="body_entered" from="checkpoint2" to="." method="_on_checkpoint_2_body_entered"]

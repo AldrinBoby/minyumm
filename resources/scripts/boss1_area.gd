@@ -9,22 +9,55 @@ extends Node2D
 var i = 0
 var time = 80
 var respawn : Vector2
-
+var skeletons = 1 
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+
+		
+		
 	match player.health:
-		2:
-			$Player/CanvasLayer/HBoxContainer/TextureButton3.hide()
 		1:
 			$Player/CanvasLayer/HBoxContainer/TextureButton2.hide()
 			$Player/CanvasLayer/HBoxContainer/TextureButton3.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton4.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton5.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton6.hide()
+		2:
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton4.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton5.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton6.hide()
 		3:
 			$Player/CanvasLayer/HBoxContainer/TextureButton.show()
 			$Player/CanvasLayer/HBoxContainer/TextureButton2.show()
 			$Player/CanvasLayer/HBoxContainer/TextureButton3.show()
-	
+			$Player/CanvasLayer/HBoxContainer/TextureButton4.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton5.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton6.hide()
+		4:
+			$Player/CanvasLayer/HBoxContainer/TextureButton.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton2.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton4.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton5.hide()
+			$Player/CanvasLayer/HBoxContainer/TextureButton6.hide()
+		5:
+			$Player/CanvasLayer/HBoxContainer/TextureButton.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton2.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton4.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton5.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton6.hide()
+		6:
+			$Player/CanvasLayer/HBoxContainer/TextureButton.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton2.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton3.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton4.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton5.show()
+			$Player/CanvasLayer/HBoxContainer/TextureButton6.show()
+			
 	player.respawn()
 	if $skeleton_minion.hp<=0 and $skull.hp<=0:
 		get_tree().change_scene_to_file("res://resources/scenes/end_credits.tscn") 
