@@ -128,4 +128,6 @@ func _on_trophy_body_entered(body: Node2D) -> void:
 
 
 func _on_lvl_2_pressed() -> void:
-	get_tree().change_scene_to_file("res://resources/scenes/minigame_2.tscn")
+	TransitonScene.transition()
+	
+	get_tree().change_scene_to_file("res://resources/scenes/minigame_3.tscn")

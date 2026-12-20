@@ -1693,11 +1693,13 @@ offset_right = 884.0
 offset_bottom = 205.0
 
 [node name="boss health" type="ProgressBar" parent="Player/CanvasLayer/VBoxContainer" unique_id=1035053057]
+custom_minimum_size = Vector2(35, 40)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9490196, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0.28627452, 1)
 theme_override_constants/outline_size = 10
 theme_override_styles/fill = SubResource("StyleBoxFlat_prmnp")
+show_percentage = false
 script = ExtResource("19_prmnp")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Player/CanvasLayer" unique_id=934087066]

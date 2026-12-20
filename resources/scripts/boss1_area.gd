@@ -59,9 +59,10 @@ func _process(delta: float) -> void:
 			$Player/CanvasLayer/HBoxContainer/TextureButton6.show()
 			
 	player.respawn()
-	if $skeleton_minion.hp<=0 and $skull.hp<=0:
+	if skeleton_minion.times_dead > 3  and $skull.hp<=0:
 		get_tree().change_scene_to_file("res://resources/scenes/end_credits.tscn") 
-
+		print("wonn")
+	print(skeleton_minion.times_dead,$skull.hp)
 
 func _on_checkpoint_body_entered(body: Node2D) -> void:
 	if body == player:

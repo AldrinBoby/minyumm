@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dgf4ncqlnupdm" path="res://resources/assets/enemies/Skeleton enemy/Skeleton enemy.png" id="1_5epjl"]
 [ext_resource type="Script" uid="uid://dijbx8xxqv3r2" path="res://resources/scripts/skeleton_minion.gd" id="1_hhcv7"]
+[ext_resource type="AudioStream" uid="uid://qosr1ab4aita" path="res://resources/assets/sounds/skelehit.wav" id="3_7vh4r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hhcv7"]
 atlas = ExtResource("1_5epjl")
@@ -367,6 +368,50 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.5649629, 0, 0.06850319, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hhcv7"]
+resource_name = "hit"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.5649629, 0, 0.06850319, 1), Color(0.5649629, 0, 0.06850319, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7vh4r"]
+resource_name = "not_hit"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_pc5fm"]
 resource_name = "spawn_animation"
@@ -386,8 +431,17 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_midgb"]
 _data = {
 &"RESET": SubResource("Animation_eidds"),
+&"hit": SubResource("Animation_hhcv7"),
+&"not_hit": SubResource("Animation_7vh4r"),
 &"spawn_animation": SubResource("Animation_pc5fm")
 }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhcv7"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.5372549, 0.83137256, 0.68235296, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vh4r"]
+bg_color = Color(0.5372549, 0.83137256, 0.68235296, 1)
 
 [node name="skeleton_minion" type="CharacterBody2D" unique_id=687174295]
 scale = Vector2(5, 5)
@@ -396,6 +450,7 @@ collision_mask = 2
 script = ExtResource("1_hhcv7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1326185963]
+modulate = Color(0.5649629, 0, 0.06850319, 1)
 sprite_frames = SubResource("SpriteFrames_uvdhw")
 animation = &"idle"
 autoplay = "idle"
@@ -412,6 +467,22 @@ shape = SubResource("RectangleShape2D_uvdhw")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1341831216]
 libraries/ = SubResource("AnimationLibrary_midgb")
+
+[node name="healthbar" type="ProgressBar" parent="." unique_id=926160170]
+custom_minimum_size = Vector2(0, 20)
+custom_maximum_size = Vector2(-1, 10)
+offset_left = -14.399998
+offset_top = -20.8
+offset_right = 126.0
+offset_bottom = -10.799999
+scale = Vector2(0.21923491, 0.21923491)
+theme_override_styles/background = SubResource("StyleBoxFlat_hhcv7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7vh4r")
+show_percentage = false
+
+[node name="hit" type="AudioStreamPlayer2D" parent="." unique_id=177835260]
+stream = ExtResource("3_7vh4r")
+volume_db = 5.673
 
 [connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]

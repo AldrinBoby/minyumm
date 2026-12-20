@@ -39,15 +39,26 @@ _data = {
 }
 
 [node name="transiton_scene" type="Node2D" unique_id=835792715]
+process_mode = 3
 script = ExtResource("1_y8j48")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=45326728]
 z_index = 15
-offset_left = -133652.0
-offset_top = -67732.0
-offset_right = 384803.0
-offset_bottom = 130233.0
+offset_left = -141841.0
+offset_top = -71223.0
+offset_right = 376614.0
+offset_bottom = 126742.0
 color = Color(0, 0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=914035981]
 libraries/ = SubResource("AnimationLibrary_tydjp")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1477158077]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(27.350569, 27.350569)
+size_flags_horizontal = 17
+size_flags_vertical = 17

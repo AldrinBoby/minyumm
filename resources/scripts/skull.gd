@@ -2,6 +2,7 @@ extends CharacterBody2D
 @onready var animatedp: AnimatedSprite2D = $"../Player/AnimatedSprite2D"
 @onready var animateds: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player: CharacterBody2D = $"../Player"
+@onready var hit: AudioStreamPlayer2D = $hit
 
 
 var direction= Vector2(1,1).normalized()
@@ -18,6 +19,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	
 	if global_position.distance_to(player.global_position) <= 150:
 		playerinrange=true
 	else:
@@ -26,6 +28,7 @@ func _physics_process(delta: float) -> void:
 
 	if animatedp.animation =="attack" and animatedp.frame==1 and not hit_reg and playerinrange ==true:
 		hp -=1
+		hit.play()
 		hit_reg=true
 	if animatedp.animation !="attack":
 		hit_reg=false
