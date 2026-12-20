@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dnr1tjwmxwn67"]
+
+[ext_resource type="Texture2D" uid="uid://dd05664tuxf8n" path="res://resources/assets/swamp-game-tileset/1 Tiles/Tileset.png" id="1_ktyqm"]
+[ext_resource type="Script" uid="uid://cgj1v2bl0fqvq" path="res://resources/scripts/damaging_walls.gd" id="1_npojg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qytr"]
+atlas = ExtResource("1_ktyqm")
+region = Rect2(32, 96, 96, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npojg"]
+size = Vector2(98.333336, 47.333336)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aagam"]
+size = Vector2(96.333336, 32)
+
+[node name="damaging_walls" type="StaticBody2D" unique_id=1009644509]
+rotation = 1.5707964
+scale = Vector2(3, 3)
+script = ExtResource("1_npojg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=918132523]
+texture_repeat = 2
+texture = SubResource("AtlasTexture_3qytr")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 33)
+region_filter_clip_enabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1773312127]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1300301859]
+position = Vector2(0.5000013, -3.3974712e-07)
+shape = SubResource("RectangleShape2D_npojg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=146888603]
+position = Vector2(0.16666922, -0.3333332)
+shape = SubResource("RectangleShape2D_aagam")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

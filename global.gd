@@ -1,4 +1,5 @@
 extends Node
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var diff 
 
@@ -10,3 +11,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+func transition():
+	animation_player.play("fade_transition")
+	await animation_player.animation_finished

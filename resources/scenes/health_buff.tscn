@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cuf850k4u6sgw"]
 
 [ext_resource type="Texture2D" uid="uid://l884em621bjn" path="res://resources/assets/pixel_adventure pack/Items/Fruits/Apple.png" id="1_bff4q"]
-[ext_resource type="Script" uid="uid://dcqix8fka6gyy" path="res://resources/scenes/health_buff.gd" id="1_opruq"]
+[ext_resource type="Script" uid="uid://dcqix8fka6gyy" path="res://resources/scripts/health_buff.gd" id="1_opruq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_opruq"]
 atlas = ExtResource("1_bff4q")

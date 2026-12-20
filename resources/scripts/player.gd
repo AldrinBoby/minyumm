@@ -2,11 +2,14 @@ extends CharacterBody2D
 @onready var hurt: AudioStreamPlayer2D = $sounds/hurt
 @onready var jump: AudioStreamPlayer2D = $sounds/jump
 @onready var footstep: AudioStreamPlayer2D = $sounds/footstep
+@onready var player: CharacterBody2D = $"../Player"
 
 @onready var animated: AnimatedSprite2D = $AnimatedSprite2D
 @export var health = 3
 const SPEED = 550.0
 const JUMP_VELOCITY = -425.0
+var playa_in_flappy:bool=false
+
 
 func _ready() -> void:
 	$"..".respawn = global_position
@@ -21,6 +24,9 @@ func _physics_process(delta: float) -> void:
 
 # Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+		jump.playing = 1
+	if (animated.animation == "jump" or animated.animation == "fall") and Input.is_action_just_pressed("ui_accept")and playa_in_flappy==true:
 		velocity.y = JUMP_VELOCITY
 		jump.playing = 1
 		
@@ -77,3 +83,15 @@ func respawn():
 	if health == 0:
 		global_position = $"..".respawn
 		health = 3
+
+
+func _on_doublehump_area_body_entered(body: Node2D) -> void:
+	if body == player:
+		playa_in_flappy=true
+
+		print("eneter")
+
+
+func _on_doublehump_area_body_exited(body: Node2D) -> void:
+	if body == player:
+		playa_in_flappy=false
